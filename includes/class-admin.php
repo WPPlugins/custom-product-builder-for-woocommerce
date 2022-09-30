@@ -44,6 +44,9 @@ final class Admin {
         \CustomProductBuilderWC\Scripts::load_admin_scripts();
 
         add_action( 'add_meta_boxes_product', [ $this, 'remove_meta_boxes' ], 11 );
+
+        add_filter( 'plugin_row_meta', array( $this, 'plugin_row_meta' ), 10, 5 );
+
     }
 
     /**
@@ -292,6 +295,27 @@ final class Admin {
             remove_meta_box( 'woocommerce-product-images',  'product', 'side');
             remove_meta_box( 'postimagediv',  'product', 'side');
         }
+    }
+
+    /**
+     * Adds row on Plugin page
+     * 
+     * @since 1.0.1
+     * @version 1.0
+     */
+    public function plugin_row_meta( $plugin_meta, $plugin_file, $plugin_data, $status ) {
+
+        if( $plugin_data['slug'] == 'custom-product-builder-for-woocommerce' ) {
+            $plugin_meta[] = sprintf(
+                '<a href="%s" style="color: green; font-weight: bold" target="_blank">%s</a>',
+                esc_url( 'https://checkout.freemius.com/mode/dialog/plugin/10656/plan/18046/' ),
+                __( 'Buy Pro' )
+            );
+
+        }
+
+        return $plugin_meta;
+
     }
 }
 

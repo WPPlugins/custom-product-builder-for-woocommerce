@@ -1,31 +1,35 @@
-=== Custom Product Builder for WooCommerce ===
+=== Custom Product Builder - Designer and Order Customized ===
 Contributors: coderpress
-Tags: woocommerce, product builder, custom, designer, customized
+Donate link: https://checkout.freemius.com/mode/dialog/plugin/10776/plan/18251/
+Tags: custom product, product customizer, product designer, woocommerce product designer
 Requires at least: 4.9
-Tested up to: 5.9
-Stable tag: 1.0
+Tested up to: 6.0
+Stable tag: 1.0.1
 Requires PHP: 5.2.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Buyer can order Customized Product by designing.
-
 == Description ==
 
-Custom Product Builder for WooCommerce allows WooCommerce site to let user/ visitor can easily order Customized Product by designing, This Custimized Product feature will provide users a Unique shopping experience.
+Allow users to desgin and order customized product, User can design product by a unique and easy drag and drop builder and order it.
+
+Custom Product Builder provides users a unique experince that can ultimatly help to boost the sales of the store.
 
 Going through the video will help you setting up the Custom Product Builder for WooCommerce.
 
-**First 10 Users will get Pro Version of Custom Product Builder for WooCommerce for 3 months for free. (Email to avail)**
-**First 50 Users will get 50% discount on Purchase of Custom Product Builder for WooCommerce. (Email to avail)**
-**Email us for more details, and to avail the offers.**
+* [Buy Pro](https://checkout.freemius.com/mode/dialog/plugin/10776/plan/18251/)
 
-**Premium Usage of Custom Product Builder for WooCommerce**
-[youtube https://www.youtube.com/watch?v=BdG1qzPTOjA&ab_channel=CoderPress]
-**Free Features of Custom Product Builder for WooCommerce**
-[youtube https://www.youtube.com/watch?v=BDuxSD8iw8o&ab_channel=CoderPress]
-[youtube https://www.youtube.com/watch?v=8JirsUl8oGA&ab_channel=CoderPress]
-[youtube https://www.youtube.com/watch?v=gTWzmp-LV-o&ab_channel=CoderPress]
+**Product Designer Can be Used**
+Since it has so many posibilites to be used, but some of them are:
+* Tshirt designer or customizer
+* Pouch designer or customizer
+* Cover designer or customizer
+* Pent designer or customizer
+* Mug designer or customizer
+* Cup designer or customizer
+* and Much More
+
+This visual builer will help user to design what actually he wants to order.
 
 At a glance, this free Custom Product Builder for WooCommerce adds the following:
 
@@ -57,3 +61,6 @@ For Custom Product Builder for WooCommerce Pro Version Contact: coderpress.io@gm
 
 = 1.0 Feb 04, 2022=
 Initial release.
+
+= 1.0.1 July 30, 2022 =
+Freemius Integration to collect feedbacks and improve plugin  
