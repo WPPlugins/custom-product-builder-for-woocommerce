@@ -4,23 +4,27 @@ Donate link: https://checkout.freemius.com/mode/dialog/plugin/10776/plan/18251/
 Tags: custom product, product customizer, product designer, woocommerce product designer
 Requires at least: 4.9
 Tested up to: 6.0
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 Requires PHP: 5.2.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 == Description ==
 
-Allow users to desgin and order customized product, User can design product by a unique and easy drag and drop builder and order it.
+Allow users to design and order customized product, User can design product by a unique and easy drag and drop builder and order it.
 
-Custom Product Builder provides users a unique experince that can ultimatly help to boost the sales of the store.
+Custom Product Builder provides users a unique experience that can ultimately help to boost the sales of the store.
 
 Going through the video will help you setting up the Custom Product Builder for WooCommerce.
+
+https://youtu.be/7iBEgabLyAU
 
 * [Buy Pro](https://checkout.freemius.com/mode/dialog/plugin/10776/plan/18251/)
 
 **Product Designer Can be Used**
-Since it has so many posibilites to be used, but some of them are:
+
+Since it has so many possibilities to be used, but some of them are:
+
 * Tshirt designer or customizer
 * Pouch designer or customizer
 * Cover designer or customizer
@@ -29,13 +33,13 @@ Since it has so many posibilites to be used, but some of them are:
 * Cup designer or customizer
 * and Much More
 
-This visual builer will help user to design what actually he wants to order.
+This visual builder will help user to design what actually he wants to order.
 
 At a glance, this free Custom Product Builder for WooCommerce adds the following:
 
 * Admin can make one product as a designer product.
 * Admin can upload Pictures works as canvas (Like shirts/ Mobile Covers/ Meal).
-* Admin can upload cliparts or images which will help user to build product or Customize Product, User can place cliparts any where with using amazing drag and drop and image resizing feature.
+* Admin can upload clipart or images which will help user to build product or Customize Product, User can place cliparts any where with using amazing drag and drop and image resizing feature.
 * User can design product and order it.
 * Buyer can order Customized T-Shirt.
 * Buyer can order Customized Dresses.
@@ -44,7 +48,7 @@ At a glance, this free Custom Product Builder for WooCommerce adds the following
 * Buyer can order Customized anything.
 
 
-Our Pro Plugin Includes:
+**Our Pro Plugin Includes:**
 * Unlimited designable Products support.
 * Visitor/ Buyer can also upload images for order.
 * Visitor/ Buyer can use Pen tool to draw.
@@ -59,8 +63,11 @@ For Custom Product Builder for WooCommerce Pro Version Contact: coderpress.io@gm
 
 == Changelog ==
 
-= 1.0 Feb 04, 2022=
-Initial release.
+= 1.0.2 Oct 01, 2022 =
+Images were stratched when designing
 
 = 1.0.1 July 30, 2022 =
-Freemius Integration to collect feedbacks and improve plugin  
+Freemius Integration to collect feedbacks and improve plugin
+
+= 1.0 Feb 04, 2022=
+Initial release.
