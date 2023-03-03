@@ -311,6 +311,11 @@ final class Admin {
                 esc_url( 'https://checkout.freemius.com/mode/dialog/plugin/10656/plan/18046/' ),
                 __( 'Buy Pro' )
             );
+            $plugin_meta[] = sprintf(
+                '<a href="%s" style="color: green; font-weight: bold" target="_blank">%s</a>',
+                esc_url( 'https://cpbw.coderpress.co/shop/' ),
+                __( 'Demo' )
+            );
 
         }
 

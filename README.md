@@ -1,25 +1,24 @@
 === Custom Product Builder - Designer and Order Customized ===
 Contributors: coderpress
-Donate link: https://checkout.freemius.com/mode/dialog/plugin/10776/plan/18251/
-Tags: custom product, product customizer, product designer, woocommerce product designer
+Donate link: https://coderpress.co/products/custom-product-builder-for-woocommerce/
+Tags: custom product, product customizer, product designer, woocommerce product designer, printify, on demand, design, customized
 Requires at least: 4.9
-Tested up to: 6.0
-Stable tag: 1.0.2
+Tested up to: 6.1
+Stable tag: 1.0.3
 Requires PHP: 5.2.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-== Description ==
-
 Allow users to design and order customized product, User can design product by a unique and easy drag and drop builder and order it.
 
-Custom Product Builder provides users a unique experience that can ultimately help to boost the sales of the store.
+== Description ==
+
+[Get Pro](https://coderpress.co/products/custom-product-builder-for-woocommerce/) | [Live Demo](https://cpbw.coderpress.co/shop/) | [How to Setup](https://coderpress.co/docs/custom-product-builder-for-woocommerce/) | [Pro Support](https://coderpress.co/forums/forum/custom-product-builder-for-woocommerce/)
+
 
 Going through the video will help you setting up the Custom Product Builder for WooCommerce.
 
 https://youtu.be/7iBEgabLyAU
-
-* [Buy Pro](https://checkout.freemius.com/mode/dialog/plugin/10776/plan/18251/)
 
 **Product Designer Can be Used**
 
