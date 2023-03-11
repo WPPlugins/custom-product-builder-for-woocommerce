@@ -308,7 +308,7 @@ final class Admin {
         if( $plugin_data['slug'] == 'custom-product-builder-for-woocommerce' ) {
             $plugin_meta[] = sprintf(
                 '<a href="%s" style="color: green; font-weight: bold" target="_blank">%s</a>',
-                esc_url( 'https://checkout.freemius.com/mode/dialog/plugin/10656/plan/18046/' ),
+                esc_url( 'https://coderpress.co/products/custom-product-builder-for-woocommerce/' ),
                 __( 'Buy Pro' )
             );
             $plugin_meta[] = sprintf(

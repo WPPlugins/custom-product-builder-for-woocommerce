@@ -4,7 +4,7 @@ Donate link: https://coderpress.co/products/custom-product-builder-for-woocommer
 Tags: custom product, product customizer, product designer, woocommerce product designer, printify, on demand, design, customized
 Requires at least: 4.9
 Tested up to: 6.1
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 Requires PHP: 5.2.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
