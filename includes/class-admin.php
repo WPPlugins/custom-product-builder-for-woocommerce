@@ -110,10 +110,12 @@ final class Admin {
                 </label>
             </form>
             <br>
+            <a href='https://coderpress.co/docs/custom-product-builder-for-woocommerce/?utm_source=plugin&utm_medium=product-edit-page&utm_campaign=cpbwc' target='_blank'>How to Setup❓</a>
             <br>
             <div>
                 <i>".__( 'Works with one product at the time, If it\'s already enable on other product and you enable on this too, It will disable previous, and enable this one.', 'cpbwc' )."</i>
             </div>
+            <a style='color: green; font-weight: bold;' href='https://coderpress.co/products/custom-product-builder-for-woocommerce/?utm_source=plugin&utm_medium=product-edit-page&utm_campaign=cpbwc' target='_blank'>GET PRO, TO GET EXTRA ORDINARY FEATURES👑</a>
         </div>
         ";
 
@@ -123,6 +125,11 @@ final class Admin {
             'div'   =>  array(),
             'form'  =>  array(),
             'label' =>  array(),
+            'a'     =>  array(
+                'href'      =>  array(),
+                'target'    =>  array(),
+                'style'    =>  array()
+            ),
             'input' =>  array(
                 'type'      =>  array(),
                 'id'        =>  array(),
@@ -130,7 +137,8 @@ final class Admin {
                 'value'     =>  array(),
                 'checked'   =>  array()
             ),
-            'i'     =>  array()
+            'i'     =>  array(),
+            'br'    => array()
         ) );
     }
 
@@ -305,18 +313,22 @@ final class Admin {
      */
     public function plugin_row_meta( $plugin_meta, $plugin_file, $plugin_data, $status ) {
 
-        if( $plugin_data['slug'] == 'custom-product-builder-for-woocommerce' ) {
+        if( isset( $plugin_data['slug'] ) && $plugin_data['slug'] == 'custom-product-builder-for-woocommerce' ) {
             $plugin_meta[] = sprintf(
-                '<a href="%s" style="color: green; font-weight: bold" target="_blank">%s</a>',
-                esc_url( 'https://coderpress.co/products/custom-product-builder-for-woocommerce/' ),
-                __( 'Buy Pro' )
+                '<a href="%s" style="color: blue; font-weight: bold" target="_blank">%s</a>',
+                esc_url( 'https://coderpress.co/products/custom-product-builder-for-woocommerce/?utm_source=plugin&utm_medium=plugins-page&utm_campaign=cpbwc' ),
+                __( '👑Buy Pro' )
             );
             $plugin_meta[] = sprintf(
                 '<a href="%s" style="color: green; font-weight: bold" target="_blank">%s</a>',
-                esc_url( 'https://cpbw.coderpress.co/shop/' ),
+                esc_url( 'https://cpbw.coderpress.co/shop/?utm_source=plugin&utm_medium=plugins-page&utm_campaign=cpbwc' ),
                 __( 'Demo' )
             );
-
+            $plugin_meta[] = sprintf(
+                '<a href="%s" style="color: green; font-weight: bold" target="_blank">%s</a>',
+                esc_url( 'https://coderpress.co/docs/custom-product-builder-for-woocommerce/?utm_source=plugin&utm_medium=plugins-page&utm_campaign=cpbwc' ),
+                __( 'How to setup❓' )
+            );
         }
 
         return $plugin_meta;

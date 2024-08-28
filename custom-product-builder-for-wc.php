@@ -1,13 +1,15 @@
 <?php
 /**
  * Plugin Name: Custom Product Builder For WooCommerce
- * Plugin URI: https://twitter.com/CoderPress
+ * Requires Plugins: woocommerce
+ * Plugin URI: https://coderpress.co/products/coinbase-commerce-for-woocommerce/
  * Author: CoderPress
+ * Author URI: https://coderpress.co/products/coinbase-commerce-for-woocommerce/
  * Description: Custom Product Builder For WooCommerce, Let customer design there own product.
- * Version: 1.0.5
+ * Version: 1.0.6
  * Author: CoderPress
  * License: GPL v2 or later
- * Stable tag: 1.0.5
+ * Stable tag: 1.0.6
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Tags: woocommerce, product builder, custom, designer, customized
  * @author CoderPress

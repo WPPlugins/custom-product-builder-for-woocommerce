@@ -1,10 +1,10 @@
 === Custom Product Builder - Designer and Order Customized ===
 Contributors: coderpress
-Donate link: https://coderpress.co/products/custom-product-builder-for-woocommerce/
+Donate link: https://coderpress.co/products/custom-product-builder-for-woocommerce/?utm_source=readme&utm_medium=donation-link&utm_campaign=cpbwc
 Tags: custom product, product customizer, product designer, woocommerce product designer, printify, on demand, design, customized
 Requires at least: 4.9
-Tested up to: 6.5.0
-Stable tag: 1.0.5
+Tested up to: 6.6
+Stable tag: 1.0.6
 Requires PHP: 5.2.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -13,7 +13,7 @@ Allow users to design and order customized product, User can design product by a
 
 == Description ==
 
-[Get Pro](https://coderpress.co/products/custom-product-builder-for-woocommerce/) | [Live Demo](https://cpbw.coderpress.co/shop/) | [How to Setup](https://coderpress.co/docs/custom-product-builder-for-woocommerce/) | [Pro Support](https://coderpress.co/forums/forum/custom-product-builder-for-woocommerce/)
+[Get Pro](https://coderpress.co/products/custom-product-builder-for-woocommerce/?utm_source=readme&utm_medium=top&utm_campaign=cpbwc) | [Live Demo](https://cpbw.coderpress.co/shop/) | [How to Setup](https://coderpress.co/docs/custom-product-builder-for-woocommerce/?utm_source=readme&utm_medium=top&utm_campaign=cpbwc) | [Pro Support](https://coderpress.co/forums/forum/custom-product-builder-for-woocommerce/?utm_source=readme&utm_medium=top&utm_campaign=cpbwc)
 
 
 Going through the video will help you setting up the Custom Product Builder for WooCommerce.
@@ -61,6 +61,9 @@ Boost your sales by providing buyer unique experience of ordering Customized Pro
 For Custom Product Builder for WooCommerce Pro Version Contact: coderpress.io@gmail.com
 
 == Changelog ==
+
+= 1.0.6 Apr 07, 2024 =
+* TWEAK✨ - Added documentation URL in plugin for users' ease.
 
 = 1.0.5 July 21, 2023 =
 * Updated SDK to latest version 
