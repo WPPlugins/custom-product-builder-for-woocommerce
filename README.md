@@ -3,8 +3,8 @@ Contributors: coderpress
 Donate link: https://coderpress.co/products/custom-product-builder-for-woocommerce/?utm_source=readme&utm_medium=donation-link&utm_campaign=cpbwc
 Tags: custom product, product customizer, product designer, woocommerce product designer, printify, on demand, design, customized
 Requires at least: 4.9
-Tested up to: 6.6
-Stable tag: 1.0.8
+Tested up to: 6.7
+Stable tag: 1.0.9
 Requires PHP: 5.2.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -61,6 +61,9 @@ Boost your sales by providing buyer unique experience of ordering Customized Pro
 For Custom Product Builder for WooCommerce Pro Version Contact: coderpress.io@gmail.com
 
 == Changelog ==
+
+= 1.0.9 - Oct 31, 2024 =
+* Updated 🚀 - Updated SDK to Latest version. 
 
 = 1.0.8 - Oct 01, 2024 =
 * Updated 🚀 - Updated SDK to Latest version. 
