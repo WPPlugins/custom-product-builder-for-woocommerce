@@ -5,59 +5,95 @@
  * Plugin URI: https://coderpress.co/products/coinbase-commerce-for-woocommerce/
  * Author: CoderPress
  * Author URI: https://coderpress.co/products/coinbase-commerce-for-woocommerce/
- * Description: Custom Product Builder For WooCommerce, Let customer design there own product.
- * Version: 1.0.12
+ * Description: Custom Product Builder for WooCommerce that enables customers to personalize and design products before purchase.
+ * Version: 1.1.0
  * Author: CoderPress
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Tags: woocommerce, product builder, custom, designer, customized
+ *
  * @author CoderPress
- * @url https://twitter.com/CoderPress
+ * @url    https://twitter.com/CoderPress
  */
 
-if ( ! function_exists( 'cpbfw_fs' ) ) {
-    // Create a helper function for easy SDK access.
-    function cpbfw_fs() {
-        global $cpbfw_fs;
+if (! function_exists('cpbfw_fs') ) {
+	// Create a helper function for easy SDK access.
+	function cpbfw_fs() {
+		global $cpbfw_fs;
 
-        if ( ! isset( $cpbfw_fs ) ) {
-            // Include Freemius SDK.
-            require_once dirname(__FILE__) . '/freemius/start.php';
+		if (! isset($cpbfw_fs) ) {
+			// Include Freemius SDK.
+			include_once __DIR__ . '/freemius/start.php';
 
-            $cpbfw_fs = fs_dynamic_init( array(
-                'id'                  => '10782',
-                'slug'                => 'custom-product-builder-for-woocommerce',
-                'type'                => 'plugin',
-                'public_key'          => 'pk_e669ea0b2d0e2b820d37e67a6f940',
-                'is_premium'          => false,
-                'has_addons'          => false,
-                'has_paid_plans'      => false,
-                'menu'                => array(
-                    'account'        => false,
-                    'support'        => false,
-                ),
-            ) );
-        }
+			$cpbfw_fs = fs_dynamic_init(
+				array(
+					'id'                  => '10782',
+					'slug'                => 'custom-product-builder-for-woocommerce',
+					'type'                => 'plugin',
+					'public_key'          => 'pk_e669ea0b2d0e2b820d37e67a6f940',
+					'is_premium'          => false,
+					'has_addons'          => false,
+					'has_paid_plans'      => false,
+					'menu'                => array(
+						'account'        => false,
+						'support'        => false,
+					),
+				) 
+			);
+		}
 
-        return $cpbfw_fs;
-    }
+		return $cpbfw_fs;
+	}
 
-    // Init Freemius.
-    cpbfw_fs();
-    // Signal that SDK was initiated.
-    do_action( 'cpbfw_fs_loaded' );
+	// Init Freemius.
+	cpbfw_fs();
+	// Signal that SDK was initiated.
+	do_action('cpbfw_fs_loaded');
 }
 
-defined( 'ABSPATH' ) || exit;
+defined('ABSPATH') || exit;
 
-if ( ! defined( 'CPBWC_PLUGIN_FILE' ) ) {
-    define( 'CPBWC_PLUGIN_FILE', __FILE__ );
+if (! defined('CPBWC_PLUGIN_FILE') ) {
+	define('CPBWC_PLUGIN_FILE', __FILE__);
 }
 
-if ( ! defined( 'CPBWC_PLUGIN_URL' ) ) {
-    define( 'CPBWC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+if (! defined('CPBWC_PLUGIN_URL') ) {
+	define('CPBWC_PLUGIN_URL', plugin_dir_url(__FILE__));
 }
 
-require dirname( CPBWC_PLUGIN_FILE ) . '/includes/class-custom-product-builder-wc.php';
+if (! defined('CPBWC_PLUGIN_PATH') ) {
+	define('CPBWC_PLUGIN_PATH', plugin_dir_path(__FILE__));
+}
+
+/**
+ * Activation Hook
+ */
+register_activation_hook(__FILE__, 'cpbwc_plugin_activation');
+
+function cpbwc_plugin_activation() {
+	set_transient('cpbwc_activation_redirect', true, 30);
+}
+
+/**
+ * Handle Activation Redirect
+ */
+add_action('admin_init', 'cpbwc_handle_activation_redirect');
+
+function cpbwc_handle_activation_redirect() {
+	
+	// If activation redirect is set, redirect to the dashboard
+	if (get_transient('cpbwc_activation_redirect') ) {
+		delete_transient('cpbwc_activation_redirect');
+
+		// If the plugin is activated from the network admin, redirect to the network admin
+		if (! isset($_GET['activate-multi']) ) {
+			wp_safe_redirect(admin_url('admin.php?page=cpb-dashboard'));
+			exit;
+		}
+	}
+}
+
+require dirname(CPBWC_PLUGIN_FILE) . '/includes/functions.php';
+require dirname(CPBWC_PLUGIN_FILE) . '/includes/class-custom-product-builder-wc.php';
 
 \CustomProductBuilderWC\Init::get_instance();
