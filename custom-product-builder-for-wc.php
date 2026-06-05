@@ -6,12 +6,11 @@
  * Author: CoderPress
  * Author URI: https://coderpress.co/products/coinbase-commerce-for-woocommerce/
  * Description: Custom Product Builder for WooCommerce that enables customers to personalize and design products before purchase.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: CoderPress
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Tags: woocommerce, product builder, custom, designer, customized
- *
  * @author CoderPress
  * @url    https://twitter.com/CoderPress
  */
@@ -63,6 +62,10 @@ if (! defined('CPBWC_PLUGIN_URL') ) {
 
 if (! defined('CPBWC_PLUGIN_PATH') ) {
 	define('CPBWC_PLUGIN_PATH', plugin_dir_path(__FILE__));
+}
+
+if (! defined('CPBWC_VERSION') ) {
+	define('CPBWC_VERSION', '1.1.1');
 }
 
 /**

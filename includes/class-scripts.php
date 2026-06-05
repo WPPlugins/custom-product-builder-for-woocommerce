@@ -23,8 +23,14 @@ final class Scripts {
 	 * Admin enqueue scripts
 	 */
 	public static function admin_enqueue_scripts() {
-		wp_enqueue_script('cpbwc-admin-script', CPBWC_PLUGIN_URL . '/assets/js/admin-script.js', array( 'jquery' ), '1.0.0', true);
-		wp_enqueue_style('cpbwc-admin-style', CPBWC_PLUGIN_URL . '/assets/css/admin-style.css', array(), '1.0.0.' . time());
+		wp_enqueue_script('cpbwc-admin-script', CPBWC_PLUGIN_URL . '/assets/js/admin-script.js', array( 'jquery', 'media-editor' ), CPBWC_VERSION, true);
+		wp_enqueue_style(
+			'cpbwc-poppins',
+			'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap',
+			array(),
+			null
+		);
+		wp_enqueue_style('cpbwc-admin-style', CPBWC_PLUGIN_URL . '/assets/css/admin-style.css', array( 'cpbwc-poppins' ), CPBWC_VERSION . '.' . time());
 		wp_enqueue_media();
 	}
 	
@@ -34,16 +40,16 @@ final class Scripts {
 	public function wp_enqueue_scripts() {
 		$is_order_page = false;
 		if (function_exists('is_order_received_page') && is_order_received_page() ) {
-$is_order_page = true;
+			$is_order_page = true;
 		}
 		if (function_exists('is_account_page') && is_account_page() ) {
-$is_order_page = true;
+			$is_order_page = true;
 		}
 		if (function_exists('is_checkout') && is_checkout() ) {
-$is_order_page = true;
+			$is_order_page = true;
 		}
 		if (function_exists('is_cart') && is_cart() ) {
-$is_order_page = true;
+			$is_order_page = true;
 		}
 
 		if ($is_order_page && function_exists('wc_load_cart') ) {
@@ -51,7 +57,7 @@ $is_order_page = true;
 		}
 
 		if (true ) {
-			wp_enqueue_style('cpbwc-front-style', CPBWC_PLUGIN_URL . '/assets/css/front-style.css', array(), '1.1.2');
+			wp_enqueue_style('cpbwc-front-style', CPBWC_PLUGIN_URL . '/assets/css/front-style.css', array(), CPBWC_VERSION);
 			
 			if (file_exists(CPBWC_PLUGIN_PATH . '/build/index.js') ) {
 				$dependencies = array();
@@ -74,7 +80,7 @@ $is_order_page = true;
 					'cpbwc-blocks-integration',
 					CPBWC_PLUGIN_URL . '/build/index.js',
 					$dependencies, 
-					'1.1.2.' . time(),
+					CPBWC_VERSION . '.' . time(),
 					true
 				);
 				

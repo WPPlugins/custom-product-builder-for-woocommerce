@@ -80,11 +80,15 @@ final class ProductBuilder {
 			'hide_reset'        => '1'
 		);
 
-		wp_enqueue_script('cpbwc-jquery-ui-touch', CPBWC_PLUGIN_URL . '/assets/js/jquery-ui-touch-punch.min.js', array( 'jquery-ui-draggable', 'jquery-ui-resizable' ), 1.0, true);
-		wp_enqueue_script('cpbwc-builder', CPBWC_PLUGIN_URL . '/assets/js/builder.min.js', array( 'cpbwc-jquery-ui-touch' ), 1.0, true);
-		wp_enqueue_script('cpbwc-builder-front', CPBWC_PLUGIN_URL . '/assets/js/front.js', array( 'cpbwc-builder' ), 1.0, true);
-		wp_enqueue_style('cpbwc-builder', CPBWC_PLUGIN_URL . '/assets/css/builder.min.css', '', 1.0);
-		wp_enqueue_style('cpbwc-front-style', CPBWC_PLUGIN_URL . '/assets/css/front-style.css', array(), '1.1.0');
+		$data['i18n'] = array(
+			'empty_design_assets' => __( 'No design assets configured. Please add canvas images or elements in the builder settings.', 'cpbwc' ),
+		);
+
+		wp_enqueue_script('cpbwc-jquery-ui-touch', CPBWC_PLUGIN_URL . '/assets/js/jquery-ui-touch-punch.min.js', array( 'jquery-ui-draggable', 'jquery-ui-resizable' ), CPBWC_VERSION, true);
+		wp_enqueue_script('cpbwc-builder', CPBWC_PLUGIN_URL . '/assets/js/builder.min.js', array( 'cpbwc-jquery-ui-touch' ), CPBWC_VERSION, true);
+		wp_enqueue_script('cpbwc-builder-front', CPBWC_PLUGIN_URL . '/assets/js/front.js', array( 'cpbwc-builder' ), CPBWC_VERSION, true);
+		wp_enqueue_style('cpbwc-builder', CPBWC_PLUGIN_URL . '/assets/css/builder.min.css', '', CPBWC_VERSION);
+		wp_enqueue_style('cpbwc-front-style', CPBWC_PLUGIN_URL . '/assets/css/front-style.css', array(), CPBWC_VERSION);
 		wp_add_inline_style('cpbwc-builder', $custom_css);
 		wp_localize_script('cpbwc-builder-front', 'cpbwc', $data);
 	}

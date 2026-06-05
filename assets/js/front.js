@@ -72,11 +72,52 @@ jQuery(document).ready(
             $('<style>' + customCSS + '</style>').appendTo('head');
 
             /**
+             * Whether the builder has at least one usable image URL (canvas or elements).
+             */
+            function cpbwcHasValidAssetUrls(items) {
+                if (!items || !items.length) {
+                    return false;
+                }
+                var i;
+                for (i = 0; i < items.length; i++) {
+                    if (items[i] && items[i].url) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+            /**
+             * Show a clear message when no canvas templates are configured (avoids a blank black canvas).
+             */
+            function showEmptyDesignState() {
+                if (initialized) {
+                    return;
+                }
+                initialized = true;
+                var msg = (
+                    typeof cpbwc.i18n !== 'undefined' &&
+                    cpbwc.i18n.empty_design_assets
+                ) ? cpbwc.i18n.empty_design_assets
+                    : 'No design assets configured. Please add canvas images or elements in the builder settings.';
+                $designer.empty().addClass('cpbwc-empty-designer').append(
+                    $('<div class="cpbwc-empty-designer-inner" />').append(
+                        $('<p class="cpbwc-empty-designer-text" />').text(msg)
+                    )
+                );
+            }
+
+            /**
              * Initialize the builder
              */
             function initializeBuilder()
             {
                 if (initialized) { return;
+                }
+
+                if (!cpbwcHasValidAssetUrls(typeof cpbwc.images !== 'undefined' ? cpbwc.images : [])) {
+                    showEmptyDesignState();
+                    return;
                 }
 
                 var fontFamilies = ['Impact'];

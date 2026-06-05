@@ -162,7 +162,7 @@ jQuery(document).ready(
             var titles = {
                 1: 'Step 1: Choose Builder Type',
                 2: 'Step 2: Add Your Assets',
-                3: 'Step 3: Configure Button Visibility'
+                3: 'Step 3: Configure Builder'
             };
             $('#cpb-wizard-title').text(titles[step]);
 
@@ -289,7 +289,7 @@ jQuery(document).ready(
         $(document).on(
             'click', '.cpb-builder-option.cpb-pro-option', function (e) {
                 e.preventDefault();
-                window.open('https://coderpress.co/products/custom-product-builder-for-woocommerce/?utm_source=plugin&utm_medium=modal&utm_campaign=cpbwc', '_blank');
+                window.open('https://coderpress.co/products/custom-product-builder-for-woocommerce/?utm_source=plugin-cpbwc&utm_medium=configuration-modal&utm_campaign=advanced-builder', '_blank');
             }
         );
 
@@ -313,6 +313,109 @@ jQuery(document).ready(
                         $item.remove();
                     }, 300
                 );
+            }
+        );
+
+        /**
+         * Canvas backgrounds — edit icon opens restriction preview (Pro feature; modal is preview-only in Free).
+         */
+        var $restrictModal = $('#cpb_restrict_modal');
+        var $restrictPreview = $('#cpb_restrict_preview');
+        var $restrictBox = $('#cpb_restrict_box');
+        var $restrictX = $('#cpb_restrict_x');
+        var $restrictY = $('#cpb_restrict_y');
+        var $restrictW = $('#cpb_restrict_w');
+        var $restrictH = $('#cpb_restrict_h');
+
+        function cpbwcClamp(v, min, max) {
+            return Math.max(min, Math.min(max, v));
+        }
+
+        function cpbwcGetRestrictStageMetrics() {
+            var $wrapper = $restrictPreview.closest('.cpb-restrict-preview-wrapper');
+            return {
+                imgW: $restrictPreview.outerWidth() || 1,
+                imgH: $restrictPreview.outerHeight() || 1
+            };
+        }
+
+        function cpbwcSetRestrictBoxFromPercents(rect) {
+            rect = rect || { x: 0, y: 0, w: 100, h: 100 };
+            var m = cpbwcGetRestrictStageMetrics();
+            var left = m.imgW * (rect.x / 100);
+            var top = m.imgH * (rect.y / 100);
+            var width = m.imgW * (rect.w / 100);
+            var height = m.imgH * (rect.h / 100);
+            $restrictBox.css({ left: left, top: top, width: width, height: height }).show();
+            $restrictX.val(rect.x);
+            $restrictY.val(rect.y);
+            $restrictW.val(rect.w);
+            $restrictH.val(rect.h);
+        }
+
+        function cpbwcOpenRestrictPreviewModal(imgId) {
+            if (!$restrictModal.length || !imgId) {
+                return;
+            }
+            $restrictModal.fadeIn(150).attr('aria-hidden', 'false');
+            $('body').css('overflow', 'hidden');
+
+            var attachment = wp.media.attachment(imgId);
+            attachment.fetch().then(
+                function () {
+                    var sizes = attachment.get('sizes');
+                    var url = sizes && sizes.large ? sizes.large.url : attachment.get('url');
+                    if (!url) {
+                        url = attachment.get('url');
+                    }
+                    $restrictPreview.attr('src', url);
+                    if ($restrictPreview[0].complete && $restrictPreview[0].naturalWidth) {
+                        setTimeout(
+                            function () {
+                                cpbwcSetRestrictBoxFromPercents({ x: 0, y: 0, w: 100, h: 100 });
+                            }, 50
+                        );
+                    }
+                }
+            );
+
+            $restrictPreview.off('load.cpbwcRestrict').on(
+                'load.cpbwcRestrict', function () {
+                    setTimeout(
+                        function () {
+                            cpbwcSetRestrictBoxFromPercents({ x: 0, y: 0, w: 100, h: 100 });
+                        }, 50
+                    );
+                }
+            );
+        }
+
+        function cpbwcCloseRestrictModal() {
+            $restrictModal.fadeOut(150).attr('aria-hidden', 'true');
+            $('body').css('overflow', 'auto');
+        }
+
+        $(document).on(
+            'click', '.cpb-edit-img', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var imgId = parseInt($(this).data('id'), 10);
+                cpbwcOpenRestrictPreviewModal(imgId);
+            }
+        );
+
+        $(document).on(
+            'click', '.cpb-restrict-close', function (e) {
+                e.preventDefault();
+                cpbwcCloseRestrictModal();
+            }
+        );
+
+        $restrictModal.on(
+            'click', function (e) {
+                if ($(e.target).is($restrictModal)) {
+                    cpbwcCloseRestrictModal();
+                }
             }
         );
 
@@ -357,10 +460,16 @@ jQuery(document).ready(
 
                                 var thumbUrl = attachment.sizes.thumbnail ? attachment.sizes.thumbnail.url : attachment.url;
 
+                                var editBtn = '';
+                                if (category === 'images') {
+                                    editBtn = '<span class="cpb-edit-img edit" data-id="' + attachment.id + '" data-name="' + category + '" title="Edit logo restriction area">✎</span>';
+                                }
+
                                 var html = `
                                 <div class='cpb-image-item image-${attachment.id}' style='display:none'>
                                     <img src='${thumbUrl}' />
                                     <input type='hidden' name='cpbwc_uploaded_product_${category}[]' value='${attachment.id}'>
+                                    ${editBtn}
                                     <span class='cpb-remove-img remove' data-id='${attachment.id}' data-name='${category}'>&times;</span>
                                 </div>`;
 

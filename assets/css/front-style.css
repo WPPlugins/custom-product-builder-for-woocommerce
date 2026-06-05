@@ -838,3 +838,28 @@ canvas.amm_canvas {
     display: block;
     object-fit: contain;
 }
+
+/* No canvas / assets configured — replaces blank black preview */
+#product-designer.cpbwc-empty-designer {
+    min-height: 220px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background: #f8fafc !important;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+    padding: 24px;
+}
+
+.cpbwc-empty-designer-inner {
+    max-width: 420px;
+    text-align: center;
+}
+
+.cpbwc-empty-designer-text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #475569;
+}
