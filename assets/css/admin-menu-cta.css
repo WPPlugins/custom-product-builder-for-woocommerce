@@ -1,0 +1,50 @@
+/**
+ * WordPress admin sidebar — Get Pro Now submenu CTA.
+ * Loaded on all wp-admin screens (menu is always visible).
+ */
+
+/* Before JS runs (href still points to cpb-upgrade). */
+#adminmenu #toplevel_page_cpb-dashboard .wp-submenu a[href*="page=cpb-upgrade"],
+#adminmenu #toplevel_page_product-builder .wp-submenu a[href*="page=cpb-upgrade"],
+#adminmenu .wp-submenu a[href*="page=cpb-upgrade"],
+/* After JS runs (href changed to external pricing URL). */
+#adminmenu #toplevel_page_cpb-dashboard .wp-submenu li.cpbwc-upgrade-menu-item a.cpbwc-upgrade-menu-link,
+#adminmenu #toplevel_page_product-builder .wp-submenu li.cpbwc-upgrade-menu-item a.cpbwc-upgrade-menu-link,
+#adminmenu .wp-submenu li.cpbwc-upgrade-menu-item a.cpbwc-upgrade-menu-link {
+  background-color: rgb(128, 118, 255) !important;
+  color: #fff !important;
+  padding: 8px 12px !important;
+  position: relative;
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  box-shadow: none !important;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+#adminmenu #toplevel_page_cpb-dashboard .wp-submenu a[href*="page=cpb-upgrade"]:hover,
+#adminmenu #toplevel_page_cpb-dashboard .wp-submenu a[href*="page=cpb-upgrade"]:focus,
+#adminmenu #toplevel_page_product-builder .wp-submenu a[href*="page=cpb-upgrade"]:hover,
+#adminmenu #toplevel_page_product-builder .wp-submenu a[href*="page=cpb-upgrade"]:focus,
+#adminmenu .wp-submenu a[href*="page=cpb-upgrade"]:hover,
+#adminmenu .wp-submenu a[href*="page=cpb-upgrade"]:focus,
+#adminmenu #toplevel_page_cpb-dashboard .wp-submenu li.cpbwc-upgrade-menu-item a.cpbwc-upgrade-menu-link:hover,
+#adminmenu #toplevel_page_cpb-dashboard .wp-submenu li.cpbwc-upgrade-menu-item a.cpbwc-upgrade-menu-link:focus,
+#adminmenu #toplevel_page_product-builder .wp-submenu li.cpbwc-upgrade-menu-item a.cpbwc-upgrade-menu-link:hover,
+#adminmenu #toplevel_page_product-builder .wp-submenu li.cpbwc-upgrade-menu-item a.cpbwc-upgrade-menu-link:focus,
+#adminmenu .wp-submenu li.cpbwc-upgrade-menu-item a.cpbwc-upgrade-menu-link:hover,
+#adminmenu .wp-submenu li.cpbwc-upgrade-menu-item a.cpbwc-upgrade-menu-link:focus {
+  color: #fff !important;
+  background-color: rgb(108, 98, 235) !important;
+  box-shadow: none !important;
+}
+
+#adminmenu .wp-submenu li.cpbwc-upgrade-menu-item {
+  margin-top: 4px;
+}
+
+#adminmenu .wp-submenu li.cpbwc-upgrade-menu-item.current a,
+#adminmenu .wp-submenu li.cpbwc-upgrade-menu-item.current a.cpbwc-upgrade-menu-link {
+  background-color: rgb(128, 118, 255) !important;
+  color: #fff !important;
+  font-weight: 600;
+}

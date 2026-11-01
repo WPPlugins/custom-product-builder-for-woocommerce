@@ -1,835 +1,985 @@
 /**
  * Front script for Custom Product Builder for WooCommerce
  */
-jQuery(document).ready(
-    function ($) {
-        /**
-         * Initialize the builder
-         */
-        if (($('#product-designer').length > 0 || $('.cpbwc-design-preview-mode').length > 0) && typeof cpbwc !== 'undefined') {
-            var $designer = $('#product-designer');
-            var initialized = false;
+jQuery( document ).ready( function ( $ ) {
+	/**
+	 * Fallback: never leave skeleton visible if builder scripts fail to boot.
+	 */
+	function cpbwcFinishDesignerShell() {
+		$( '.cpbwc-main-designer-container' )
+			.addClass( 'cpbwc-designer-ready' )
+			.removeClass( 'cpbwc-is-loading' );
+	}
 
-            $('<style>.form-generat-meme { display: none !important; }</style>').appendTo('head');
+	if ( $( '.cpbwc-designer-skeleton' ).length ) {
+		setTimeout( function () {
+			$( '.cpbwc-designer-skeleton' ).remove();
+			cpbwcFinishDesignerShell();
+		}, 10000 );
+	}
 
-            var customCSS =
-            'body.cpb-drawing-mode #amm-merge-image-trigger,' +
-            'body.cpb-drawing-mode .add_textbox,' +
-            'body.cpb-drawing-mode #cpbwc-back-btn,' +
-            'body.cpb-drawing-mode #amm-brushes,' +
-            'body.cpb-drawing-mode #amm-preview-responsive,' +
-            'body.cpb-drawing-mode #amm-upload-image-meme-responsive,' +
-            'body.cpb-drawing-mode .wrapper-amm-select-merge-images,' +
-            'body.cpb-drawing-mode .amm-text-boxes,' +
-            'body.cpb-drawing-mode #amm-download-image-responsive,' +
-            'body.cpb-drawing-mode #amm-reset-responsive { display: none !important; }' +
+	/**
+	 * Initialize the builder
+	 */
+	if (
+		( $( '#product-designer' ).length > 0 || $( '.cpbwc-design-preview-mode' ).length > 0 ) &&
+		typeof cpbwc !== 'undefined'
+	) {
+		var $designer = $( '#product-designer' );
+		var initialized = false;
+		var shellReady = false;
+		var designerLayoutDone = false;
+		var skeletonHidden = false;
+		var skeletonShownAt = 0;
+		var skeletonMinDisplayMs = 350;
 
-            'body.cpb-text-mode #amm-merge-image-trigger,' +
-            'body.cpb-text-mode #amm-brushes,' +
-            'body.cpb-text-mode #amm-preview-responsive,' +
-            'body.cpb-text-mode #amm-upload-image-meme-responsive,' +
-            'body.cpb-text-mode .wrapper-amm-select-merge-images,' +
-            'body.cpb-text-mode #amm-download-image-responsive,' +
-            'body.cpb-text-mode #amm-reset-responsive { display: none !important; }' +
+		/**
+		 * Show skeleton overlay (positioned above designer until fully loaded).
+		 */
+		function revealSkeleton() {
+			if ( skeletonHidden ) {
+				return;
+			}
+			var $skeleton = $( '.cpbwc-designer-skeleton' );
+			if ( $skeleton.length && ! $skeleton.hasClass( 'cpbwc-skeleton-active' ) ) {
+				$skeleton
+					.addClass( 'cpbwc-skeleton-active' )
+					.css( { opacity: '', visibility: '', 'pointer-events': '' } );
+				skeletonShownAt = Date.now();
+			}
+		}
 
-            'body.cpb-text-mode .add_textbox,' +
-            'body.cpb-text-mode #cpbwc-back-btn { display: inline-flex !important; }' +
+		function showDesignerSkeletonEarly() {
+			var $container = $( '.cpbwc-main-designer-container' ).first();
+			if ( ! $container.length || ! $container.find( '.cpbwc-designer-skeleton' ).length ) {
+				return;
+			}
+			$container.addClass( 'cpbwc-shell-ready' );
+			revealSkeleton();
+		}
 
-            '.wrapper-amm-stop-brushes.show { gap: 8px !important; }';
+		/**
+		 * Mark designer shell ready and tear down skeleton.
+		 */
+		function finishDesignerReady() {
+			cpbwcFinishDesignerShell();
+		}
 
-            if (typeof cpbwc.button_visibility !== 'undefined') {
-                var visibility = cpbwc.button_visibility;
+		/**
+		 * Hide the designer skeleton overlay.
+		 */
+		function hideDesignerSkeleton() {
+			if ( skeletonHidden ) {
+				return;
+			}
 
-                if (visibility.hide_merge_image === '1') {
-                    customCSS += '#amm-merge-image-trigger, .amm-merge-image-trigger { display: none !important; }';
-                }
+			var tearDown = function () {
+				if ( skeletonHidden ) {
+					return;
+				}
+				skeletonHidden = true;
 
-                if (visibility.hide_draw === '1') {
-                    customCSS += '#amm-brushes, .amm-brushes { display: none !important; }';
-                }
+				var $skeleton = $( '.cpbwc-designer-skeleton' );
+				if ( ! $skeleton.length ) {
+					finishDesignerReady();
+					return;
+				}
 
-                if (visibility.hide_preview === '1') {
-                    customCSS += '#amm-preview-responsive, .amm-preview-responsive { display: none !important; }';
-                }
+				$skeleton
+					.removeClass( 'cpbwc-skeleton-active' )
+					.addClass( 'cpbwc-skeleton-hiding' );
+				setTimeout( function () {
+					$skeleton.remove();
+					finishDesignerReady();
+				}, 260 );
+			};
 
-                if (visibility.hide_add_template === '1') {
-                    customCSS += '#amm-upload-image-meme-responsive, .amm-upload-image-meme-responsive { display: none !important; }';
-                }
+			if ( ! skeletonShownAt ) {
+				tearDown();
+				return;
+			}
 
-                if (visibility.hide_add_textbox === '1') {
-                    customCSS += '.add_textbox, #add_textbox { display: none !important; }';
-                }
+			var elapsed = Date.now() - skeletonShownAt;
+			var wait = Math.max( 0, skeletonMinDisplayMs - elapsed );
+			setTimeout( tearDown, wait );
+		}
 
-                if (visibility.hide_download === '1') {
-                    customCSS += '#amm-download-image-responsive, .amm-download-image-responsive { display: none !important; }';
-                }
+		/**
+		 * Whether the designer UI has finished rendering.
+		 */
+		function isDesignerReady() {
+			var $root = $( '.cpbwc-main-designer-container' ).first().find( '#product-designer' );
+			if ( ! $root.length ) {
+				$root = $( '#product-designer' ).first();
+			}
 
-                if (visibility.hide_reset === '1') {
-                    customCSS += '#amm-reset-responsive, .amm-reset-responsive { display: none !important; }';
-                }
-            }
+			return $root.hasClass( 'amm_loaded' ) || $root.hasClass( 'cpbwc-empty-designer' );
+		}
 
-            $('<style>' + customCSS + '</style>').appendTo('head');
+		/**
+		 * Watch for designer ready state and hide skeleton.
+		 */
+		function watchDesignerReady() {
+			if ( isDesignerReady() ) {
+				layoutDesigner( true );
+				hideDesignerSkeleton();
+				return;
+			}
 
-            /**
-             * Whether the builder has at least one usable image URL (canvas or elements).
-             */
-            function cpbwcHasValidAssetUrls(items) {
-                if (!items || !items.length) {
-                    return false;
-                }
-                var i;
-                for (i = 0; i < items.length; i++) {
-                    if (items[i] && items[i].url) {
-                        return true;
-                    }
-                }
-                return false;
-            }
+			var $container = $( '.cpbwc-main-designer-container' ).first();
+			var observeTarget = $container.find( '#product-designer' )[ 0 ] || $container[ 0 ];
 
-            /**
-             * Show a clear message when no canvas templates are configured (avoids a blank black canvas).
-             */
-            function showEmptyDesignState() {
-                if (initialized) {
-                    return;
-                }
-                initialized = true;
-                var msg = (
-                    typeof cpbwc.i18n !== 'undefined' &&
-                    cpbwc.i18n.empty_design_assets
-                ) ? cpbwc.i18n.empty_design_assets
-                    : 'No design assets configured. Please add canvas images or elements in the builder settings.';
-                $designer.empty().addClass('cpbwc-empty-designer').append(
-                    $('<div class="cpbwc-empty-designer-inner" />').append(
-                        $('<p class="cpbwc-empty-designer-text" />').text(msg)
-                    )
-                );
-            }
+			if ( observeTarget ) {
+				var loadObserver = new MutationObserver( function () {
+					if ( isDesignerReady() ) {
+						layoutDesigner( true );
+						hideDesignerSkeleton();
+						loadObserver.disconnect();
+					}
+				} );
+				loadObserver.observe( observeTarget, {
+					attributes: true,
+					attributeFilter: [ 'class' ],
+					childList: false,
+					subtree: false,
+				} );
+			}
 
-            /**
-             * Initialize the builder
-             */
-            function initializeBuilder()
-            {
-                if (initialized) { return;
-                }
+			var readyCheck = setInterval( function () {
+				if ( isDesignerReady() ) {
+					layoutDesigner( true );
+					hideDesignerSkeleton();
+					clearInterval( readyCheck );
+				}
+			}, 150 );
 
-                if (!cpbwcHasValidAssetUrls(typeof cpbwc.images !== 'undefined' ? cpbwc.images : [])) {
-                    showEmptyDesignState();
-                    return;
-                }
+			setTimeout( function () {
+				clearInterval( readyCheck );
+				hideDesignerSkeleton();
+			}, 8000 );
+		}
 
-                var fontFamilies = ['Impact'];
-                if (typeof cpbwc.textbox_settings !== 'undefined' && cpbwc.textbox_settings.font_family) {
-                    var backendFonts = cpbwc.textbox_settings.font_family;
-                    if (Array.isArray(backendFonts)) {
-                        fontFamilies = backendFonts;
-                    } else if (typeof backendFonts === 'string') {
-                        fontFamilies = [backendFonts];
-                    }
-                }
+		/**
+		 * After the shell is in the gallery column, reveal skeleton or wait for content.
+		 */
+		function markShellReady() {
+			if ( shellReady ) {
+				return;
+			}
+			shellReady = true;
 
-                fontFamilies.forEach(
-                    function (font) {
-                        if (font && font.toLowerCase() !== 'impact' && !document.querySelector('link[href*="' + font.replace(/ /g, '+') + '"]')) {
-                            var link = document.createElement('link');
-                            link.href = 'https://fonts.googleapis.com/css2?family=' + font.replace(/ /g, '+') + ':wght@400;700&display=swap';
-                            link.rel = 'stylesheet';
-                            document.head.appendChild(link);
-                        }
-                    }
-                );
+			var $container = $( '.cpbwc-main-designer-container' ).first();
+			$container.addClass( 'cpbwc-shell-ready' );
 
-                $designer.imageMaker(
-                    {
-                        templates: cpbwc.images,
-                        merge_images: cpbwc.builders,
-                        text_boxes_count: 0,
-                        downloadGeneratedImage: true,
-                        alterFontFamilies: function (fonts) {
-                            fonts.length = 0;
-                            fontFamilies.forEach(
-                                function (font) {
-                                    fonts.push(font);
-                                }
-                            );
-                        }
-                    }
-                );
+			revealSkeleton();
 
-                initialized = true;
-                startTextObserver();
-            }
+			var $staticDesignImg = $( '#cpbwc-designed-static-img' );
+			if ( $staticDesignImg.length ) {
+				if ( $staticDesignImg[ 0 ].complete ) {
+					hideDesignerSkeleton();
+				} else {
+					$staticDesignImg.on( 'load error', hideDesignerSkeleton );
+				}
+			} else {
+				watchDesignerReady();
+			}
+		}
 
-            /**
-             * Initialize the text box collapse
-             */
-            function initTextboxCollapse()
-            {
-                var $textBoxes = $('.amm-text-boxes');
-                if ($textBoxes.length === 0) { return;
-                }
-                if ($textBoxes.find('.cpbwc-textbox-header').length === 0 && $textBoxes.find('.wrapper-text').length > 0) {
-                    var header = '<div class="cpbwc-textbox-header">' +
-                    '<h3><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>Text Settings</h3>' +
-                    '<div class="cpbwc-textbox-toggle"></div>' +
-                    '</div>';
-                    $textBoxes.prepend(header);
+		/**
+		 * Fullscreen helpers — move designer to body so theme transforms don't break layout.
+		 * @param $main
+		 */
+		function cpbwcExitDesignerFullscreen( $main ) {
+			if ( ! $main || ! $main.length || ! $main.hasClass( 'is-fullscreen' ) ) {
+				return;
+			}
 
-                    /**
-                     * Add click event listeners for the text box toggle
-                     */
-                    $(document).off('click', '.cpbwc-textbox-toggle').on(
-                        'click', '.cpbwc-textbox-toggle', function (e) {
-                            e.stopPropagation();
-                            $('.cpbwc-textbox-container').toggleClass('collapsed');
-                            $('.amm-text-boxes').toggleClass('collapsed');
-                        }
-                    );
+			$main.removeClass( 'is-fullscreen' );
+			var $ph = $main.data( 'cpbwcFsPlaceholder' );
+			if ( $ph && $ph.length ) {
+				$ph.before( $main );
+				$ph.remove();
+			}
+			$main.removeData( 'cpbwcFsPlaceholder' );
+			$( document ).off( 'keydown.cpbwcFullscreen' );
+			$( window ).off( 'resize.cpbwcFullscreen' );
+			$( 'body' ).removeClass( 'cpbwc-designer-fullscreen-active' );
+			document.documentElement.style.overflow = '';
+			document.body.style.overflow = '';
+			cpbwcResetFullscreenDesignerLayout( $main );
+		}
 
-                    /**
-                     * Add click event listeners for the text box header
-                     */
-                    $(document).off('click', '.cpbwc-textbox-header').on(
-                        'click', '.cpbwc-textbox-header', function () {
-                            $('.cpbwc-textbox-container').toggleClass('collapsed');
-                            $('.amm-text-boxes').toggleClass('collapsed');
-                        }
-                    );
-                }
+		function cpbwcEnterDesignerFullscreen( $main ) {
+			if ( ! $main || ! $main.length || $main.hasClass( 'is-fullscreen' ) ) {
+				return;
+			}
 
-                var $container = $textBoxes.find('.cpbwc-textbox-container');
-                if ($container.length === 0 && $textBoxes.find('.wrapper-text').length > 0) {
-                    $container = $('<div class="cpbwc-textbox-container"></div>');
-                    $textBoxes.append($container);
-                }
+			var $ph = $( '<div class="cpbwc-fs-placeholder" aria-hidden="true"></div>' );
+			$main.after( $ph );
+			$main.data( 'cpbwcFsPlaceholder', $ph );
+			$( 'body' ).append( $main );
+			$main.addClass( 'is-fullscreen' );
+			$( 'body' ).addClass( 'cpbwc-designer-fullscreen-active' );
+			document.documentElement.style.overflow = 'hidden';
+			document.body.style.overflow = 'hidden';
 
-                var newlyAdded = false;
-                $textBoxes.find('.wrapper-text').each(
-                    function () {
-                        var $this = $(this);
-                        if (!$this.parent().hasClass('cpbwc-textbox-container')) {
-                            if ($container.length) {
-                                $container.append($this);
-                                newlyAdded = true;
-                            }
-                        }
-                    }
-                );
+			$( document ).on( 'keydown.cpbwcFullscreen', function ( e ) {
+				if ( e.key === 'Escape' ) {
+					cpbwcExitDesignerFullscreen( $main );
+				}
+			} );
 
-                if (newlyAdded) {
-                    $('.cpbwc-textbox-container').removeClass('collapsed');
-                    $('.amm-text-boxes').removeClass('collapsed');
+			$( window ).on( 'resize.cpbwcFullscreen', function () {
+				if ( $main.hasClass( 'is-fullscreen' ) ) {
+					cpbwcScaleDesignerCanvasForFullscreen( $main, true );
+					cpbwcTriggerDesignerResize();
+				}
+			} );
 
-                    setTimeout(
-                        function () {
-                            $container.animate(
-                                {
-                                    scrollTop: $container[0].scrollHeight
-                                }, 500
-                            );
-                        }, 100
-                    );
-                }
-            }
+			cpbwcApplyFullscreenDesignerLayout( $main );
+		}
 
-            /**
-             * Start the text observer
-             */
-            function startTextObserver()
-            {
-                var observer = new MutationObserver(
-                    function (mutations) {
-                        initTextboxCollapse();
+		function cpbwcTriggerDesignerResize() {
+			$( window ).trigger( 'resize' );
+			window.setTimeout( function () {
+				$( window ).trigger( 'resize' );
+			}, 100 );
+			window.setTimeout( function () {
+				$( window ).trigger( 'resize' );
+			}, 350 );
+		}
 
-                        $('.wrapper-text').each(
-                            function () {
-                                var $box = $(this);
-                                if ($box.find('.cpbwc-remove-text').length === 0) {
-                                    var $removeBtn = $('<button type="button" class="cpbwc-remove-text" title="Remove Text">&times;</button>');
-                                    $box.append($removeBtn);
-                                    $removeBtn.on(
-                                        'click', function () {
-                                            $box.fadeOut(
-                                                300, function () {
-                                                    $box.find('input').val('').trigger('input').trigger('change');
-                                                    $box.remove();
-                                                    $(window).trigger('resize');
-                                                }
-                                            );
-                                        }
-                                    );
-                                }
+		function cpbwcToggleDesignerFullscreen( $main ) {
+			if ( $main.hasClass( 'is-fullscreen' ) ) {
+				cpbwcExitDesignerFullscreen( $main );
+			} else {
+				cpbwcEnterDesignerFullscreen( $main );
+			}
+		}
 
-                                if (typeof cpbwc.textbox_settings !== 'undefined' && !$box.data('settings-applied')) {
-                                    var settings = cpbwc.textbox_settings;
+		/**
+		 * Smoothly switch from live designer to saved design preview (no reload).
+		 * @param imageSrc
+		 * @param productId
+		 */
+		function showDesignPreview( imageSrc, productId ) {
+			var $container = $( '.cpbwc-main-designer-container' ).first();
+			if ( ! $container.length || ! imageSrc ) {
+				return;
+			}
 
-                                    var defaultFont = settings.font_family;
-                                    if (Array.isArray(defaultFont)) {
-                                        defaultFont = defaultFont[0];
-                                    }
+			cpbwcExitDesignerFullscreen( $container.find( '.wrapper-memes-main' ).first() );
 
-                                    var $fontSelect = $box.find('select[var="fontFamily"], .InputFontFamily');
-                                    if ($fontSelect.length && defaultFont) {
-                                        $fontSelect.val(defaultFont).trigger('change');
-                                    }
+			var $preview = $container.find( '.cpbwc-design-preview-mode' );
+			if ( ! $preview.length ) {
+				$preview = $(
+					'<div class="cpbwc-design-preview-mode" style="display:none;position:relative;width:100%;">' +
+						'<img class="cpbwc-design-static-image" id="cpbwc-designed-static-img" alt="" />' +
+						'<div class="cpbwc-reset-cross" title="Redesign">&times;</div>' +
+						'</div>'
+				);
+				if ( productId ) {
+					$preview.find( '.cpbwc-reset-cross' ).attr( 'data-product-id', productId );
+				}
+				$container.append( $preview );
+			}
 
-                                    var $sizeInput = $box.find('input[var*="fontSize"], .InputFontSize');
-                                    if ($sizeInput.length && settings.font_size) {
-                                        $sizeInput.val(settings.font_size).trigger('input').trigger('change');
-                                    }
+			$preview.find( 'img' ).attr( 'src', imageSrc );
+			$container
+				.find( '#product-designer' )
+				.stop( true )
+				.fadeOut( 200, function () {
+					$preview.fadeIn( 200 );
+				} );
+		}
 
-                                    var $shadowCheckbox = $box.find('input[var="shadowBlur"], .InputShadow');
-                                    if ($shadowCheckbox.length) {
-                                        $shadowCheckbox.prop('checked', settings.shadow === '1').trigger('change');
-                                    }
+		function cpbwcCleanAddToCartButton( $btn ) {
+			$btn.prop( 'disabled', false ).removeClass( 'cpbwc-processing' ).css( 'opacity', '' );
+			$btn.find( '.cpbwc-loader' ).remove();
+		}
 
-                                    var $uppercaseCheckbox = $box.find('input[var="toUpperCase"], .InputUpperCase');
-                                    if ($uppercaseCheckbox.length) {
-                                        $uppercaseCheckbox.prop('checked', settings.uppercase === '1').trigger('change');
-                                    }
+		/**
+		 * Apply WooCommerce AJAX fragments (insert notices if wrapper is missing).
+		 * @param fragments
+		 */
+		function cpbwcApplyCartFragments( fragments ) {
+			if ( ! fragments ) {
+				return;
+			}
 
-                                    $box.data('settings-applied', true);
-                                }
-                            }
-                        );
-                    }
-                );
+			$.each( fragments, function ( key, value ) {
+				var $target = $( key );
 
-                var checkExist = setInterval(
-                    function () {
-                        var $container = $('.amm-text-boxes');
-                        if ($container.length) {
-                            observer.observe($container[0], { childList: true, subtree: true });
-                            clearInterval(checkExist);
-                        }
-                    }, 500
-                );
-            }
+				if ( $target.length ) {
+					$target.replaceWith( value );
+					return;
+				}
 
-            /**
-             * Move the designer to the target element
-             */
-            function moveDesigner()
-            {
-                var $container = $('.cpbwc-main-designer-container').first();
-                if ($container.length === 0) { return;
-                }
+				if ( key.indexOf( 'woocommerce-notices-wrapper' ) !== -1 ) {
+					cpbwcPlaceNoticeHtml( value );
+				}
+			} );
+		}
 
-                var $allGalleries = $(
-                    '.woocommerce-product-gallery:not(.cpbwc-main-designer-container), ' +
-                    '.images:not(.cpbwc-main-designer-container), ' +
-                    '.wp-block-woocommerce-product-image-gallery, ' +
-                    '.wc-block-components-product-image, ' +
-                    '.woocommerce-product-gallery__wrapper:not(.cpbwc-main-designer-container *)'
-                );
+		/**
+		 * Place notice markup on single product pages.
+		 * @param html
+		 */
+		function cpbwcPlaceNoticeHtml( html ) {
+			var $existing = $( '.woocommerce-notices-wrapper' ).first();
 
-                if ($allGalleries.length > 0) {
-                    var $prime = $allGalleries.first();
+			if ( $existing.length ) {
+				$existing.replaceWith( html );
+				return;
+			}
 
-                    $allGalleries.hide().attr('style', 'display: none !important;');
+			var $host = $( '.single-product div.product' ).first();
 
-                    $('.flex-control-nav, .woocommerce-product-gallery__trigger, .woocommerce-product-gallery__image').hide();
-                    if (!$container.parent().is($prime.parent()) || ($prime.prev('.cpbwc-main-designer-container').length === 0)) {
-                        $container.insertBefore($prime);
-                    }
-                }
+			if ( ! $host.length ) {
+				$host = $( 'div.product' ).first();
+			}
 
-                var $allContainers = $('.cpbwc-main-designer-container');
-                if ($allContainers.length > 1) {
-                    $allContainers.not($container).remove();
-                }
+			if ( $host.length ) {
+				$host.prepend( html );
+			}
+		}
 
-                $container.css(
-                    {
-                        'opacity': '1',
-                        'height': 'auto',
-                        'display': 'block',
-                        'visibility': 'visible',
-                        'position': 'relative',
-                        'z-index': '10'
-                    }
-                ).show();
+		/**
+		 * Fallback green bar when theme has no notices wrapper in fragments.
+		 */
+		function cpbwcShowAddedToCartNotice() {
+			if ( $( '.woocommerce-message, .woocommerce-info' ).length ) {
+				return;
+			}
 
-                /*
+			if ( typeof wc_add_to_cart_params === 'undefined' ) {
+				return;
+			}
+
+			var productName = $.trim(
+				$( '.single-product .product_title, .single-product h1.product_title' )
+					.first()
+					.text()
+			);
+			var cartUrl = wc_add_to_cart_params.cart_url || '';
+			var addedText = productName
+				? '\u201c' + productName + '\u201d has been added to your cart.'
+				: 'Product has been added to your cart.';
+			var message = cartUrl
+				? addedText + ' <a href="' + cartUrl + '" class="button wc-forward">View cart</a>'
+				: addedText;
+			var html =
+				'<div class="woocommerce-notices-wrapper"><div class="woocommerce-message" role="alert">' +
+				message +
+				'</div></div>';
+
+			cpbwcPlaceNoticeHtml( html );
+
+			var $notice = $( '.woocommerce-message' ).first();
+			if ( $notice.length ) {
+				$( 'html, body' ).animate( { scrollTop: $notice.offset().top - 100 }, 300 );
+			}
+		}
+
+		/**
+		 * Submit add-to-cart once after canvas save (AJAX when possible — avoids double load).
+		 * @param $btn
+		 * @param $form
+		 */
+		function cpbwcFallbackFormSubmit( $btn, $form ) {
+			$btn.data( 'cpbwc-passed', true );
+			cpbwcCleanAddToCartButton( $btn );
+
+			if ( $form.length && $form.get( 0 ).requestSubmit ) {
+				$form.get( 0 ).requestSubmit();
+			} else if ( $form.length ) {
+				$form.submit();
+			} else {
+				$btn.get( 0 ).click();
+			}
+
+			setTimeout( function () {
+				$btn.data( 'cpbwc-passed', false );
+			}, 1000 );
+		}
+
+		function cpbwcAddToCartAfterSave( $btn, $form, dataURL, productId ) {
+			var quantity = $form.find( 'input.qty' ).val() || 1;
+			var variationId = parseInt( $form.find( 'input[name="variation_id"]' ).val(), 10 ) || 0;
+
+			if ( typeof wc_add_to_cart_params !== 'undefined' ) {
+				var ajaxData = {
+					product_id: productId,
+					quantity,
+				};
+
+				if ( variationId > 0 ) {
+					ajaxData.variation_id = variationId;
+					$form.find( '.variations select' ).each( function () {
+						var name = $( this ).attr( 'name' );
+						if ( name ) {
+							ajaxData[ name ] = $( this ).val();
+						}
+					} );
+				}
+
+				$.ajax( {
+					type: 'POST',
+					url: wc_add_to_cart_params.wc_ajax_url
+						.toString()
+						.replace( '%%endpoint%%', 'add_to_cart' ),
+					data: ajaxData,
+					success( response ) {
+						if ( ! response ) {
+							cpbwcFallbackFormSubmit( $btn, $form );
+							return;
+						}
+
+						if ( response.error && response.product_url ) {
+							window.location = response.product_url;
+							return;
+						}
+
+						if ( wc_add_to_cart_params.cart_redirect_after_add === 'yes' ) {
+							window.location = wc_add_to_cart_params.cart_url;
+							return;
+						}
+
+						if ( response.fragments ) {
+							cpbwcApplyCartFragments( response.fragments );
+						}
+
+						cpbwcShowAddedToCartNotice();
+
+						$btn.removeClass( 'loading' ).addClass( 'added' );
+						// Pass null so WooCommerce does not inject "View cart" under qty/button.
+						$( document.body ).trigger( 'added_to_cart', [
+							response.fragments,
+							response.cart_hash,
+							null,
+						] );
+						$form.find( 'a.added_to_cart' ).remove();
+
+						showDesignPreview( dataURL, productId );
+						cpbwcCleanAddToCartButton( $btn );
+					},
+					error() {
+						cpbwcFallbackFormSubmit( $btn, $form );
+					},
+				} );
+				return;
+			}
+
+			cpbwcFallbackFormSubmit( $btn, $form );
+		}
+
+		/**
+		 * Whether the builder has at least one usable image URL (canvas or elements).
+		 * @param items
+		 */
+		function cpbwcHasValidAssetUrls( items ) {
+			if ( ! items || ! items.length ) {
+				return false;
+			}
+			var i;
+			for ( i = 0; i < items.length; i++ ) {
+				if ( items[ i ] && items[ i ].url ) {
+					return true;
+				}
+			}
+			return false;
+		}
+
+		/**
+		 * Show a clear message when no canvas templates are configured (avoids a blank black canvas).
+		 */
+		function showEmptyDesignState() {
+			if ( initialized ) {
+				return;
+			}
+			initialized = true;
+			hideDesignerSkeleton();
+			var msg =
+				typeof cpbwc.i18n !== 'undefined' && cpbwc.i18n.empty_design_assets
+					? cpbwc.i18n.empty_design_assets
+					: 'No design assets configured. Please add canvas images or elements in the builder settings.';
+			$designer
+				.empty()
+				.addClass( 'cpbwc-empty-designer' )
+				.append(
+					$( '<div class="cpbwc-empty-designer-inner" />' ).append(
+						$( '<p class="cpbwc-empty-designer-text" />' ).text( msg )
+					)
+				);
+		}
+
+		function cpbwcIsDesignerFullscreen() {
+			return $( '.wrapper-memes-main' ).first().hasClass( 'is-fullscreen' );
+		}
+
+		/**
+		 * Scale the design canvas to use available fullscreen space.
+		 * @param {jQuery} $main
+		 * @param {boolean} isFullscreen
+		 */
+		function cpbwcScaleDesignerCanvasForFullscreen( $main, isFullscreen ) {
+			var $canvas = $main.find( 'canvas.amm_canvas' ).first();
+			var $wrap = $main.find( '#wrapper_canvas_background' ).first();
+
+			if ( ! $canvas.length ) {
+				return;
+			}
+
+			if ( ! isFullscreen ) {
+				$canvas.css( { width: '', height: '' } );
+				$wrap.css( { width: '', height: '', minHeight: '' } );
+				return;
+			}
+
+			var natW = parseInt( $canvas.attr( 'width' ), 10 ) || $canvas[ 0 ].width || 500;
+			var natH = parseInt( $canvas.attr( 'height' ), 10 ) || $canvas[ 0 ].height || 700;
+			var ratio = natW / natH;
+			var padX = 48;
+			var padY = 72;
+			var maxW = Math.max( 280, window.innerWidth - padX );
+			var maxH = Math.max( 320, window.innerHeight - padY );
+			var w = maxW;
+			var h = w / ratio;
+
+			if ( h > maxH ) {
+				h = maxH;
+				w = h * ratio;
+			}
+
+			w = Math.round( w );
+			h = Math.round( h );
+
+			$canvas.css( { width: w + 'px', height: h + 'px' } );
+			$wrap.css( { width: w + 'px', height: h + 'px', minHeight: 0 } );
+		}
+
+		function cpbwcHideDesignerSelectionForFullscreen( $main ) {
+			$main.find( '.boxDR, .imageBoxDR' ).addClass( 'ForceHide' );
+		}
+
+		function cpbwcRestoreDesignerSelectionAfterFullscreen( $main ) {
+			$main.find( '.boxDR, .imageBoxDR' ).removeClass( 'ForceHide' );
+			cpbwcKeepDesignerSelectionVisible();
+		}
+
+		function cpbwcApplyFullscreenDesignerLayout( $main ) {
+			cpbwcScaleDesignerCanvasForFullscreen( $main, true );
+			cpbwcHideDesignerSelectionForFullscreen( $main );
+			cpbwcTriggerDesignerResize();
+		}
+
+		function cpbwcResetFullscreenDesignerLayout( $main ) {
+			cpbwcScaleDesignerCanvasForFullscreen( $main, false );
+			cpbwcRestoreDesignerSelectionAfterFullscreen( $main );
+			cpbwcTriggerDesignerResize();
+		}
+
+		/**
+		 * Keep selection boxes and resize handles visible (builder fades them to opacity 0 after add).
+		 */
+		function cpbwcKeepDesignerSelectionVisible() {
+			if ( cpbwcIsDesignerFullscreen() ) {
+				return;
+			}
+
+			$designer.find( '.boxDR, .imageBoxDR' ).each( function () {
+				$( this ).stop( true, true ).css( 'opacity', 1 );
+			} );
+		}
+
+		function cpbwcScheduleSelectionVisibility() {
+			if ( cpbwcIsDesignerFullscreen() ) {
+				cpbwcHideDesignerSelectionForFullscreen(
+					$designer.find( '.wrapper-memes-main' ).first()
+				);
+				return;
+			}
+
+			cpbwcKeepDesignerSelectionVisible();
+			requestAnimationFrame( function () {
+				cpbwcKeepDesignerSelectionVisible();
+				requestAnimationFrame( cpbwcKeepDesignerSelectionVisible );
+			} );
+		}
+
+		/**
+		 * Stop builder fade-out on selection boxes and keep handles visible.
+		 */
+		function cpbwcBindDesignerSelectionVisibility() {
+			if ( $designer.data( 'cpbwcSelectionBound' ) ) {
+				return;
+			}
+			$designer.data( 'cpbwcSelectionBound', true );
+
+			$designer.on( 'CanvasPreChange CanvasPostChange', cpbwcScheduleSelectionVisibility );
+
+			var $canvas = $designer.find( '.wrapper_canvas' ).first();
+			if ( $canvas.length ) {
+				var selectionObserver = new MutationObserver( function () {
+					cpbwcScheduleSelectionVisibility();
+				} );
+				selectionObserver.observe( $canvas[ 0 ], {
+					childList: true,
+					subtree: true,
+				} );
+			}
+
+			$designer.on(
+				'click',
+				'.wrapper-select-merge-image-amm',
+				cpbwcScheduleSelectionVisibility
+			);
+
+			$designer.on(
+				'mousedown',
+				'.boxDR, .imageBoxDR, .ui-resizable-handle',
+				cpbwcKeepDesignerSelectionVisible
+			);
+		}
+
+		/**
+		 * Arrange designer DOM inside #product-designer (once). Optional resize for initial layout.
+		 * @param {boolean} triggerResize Whether to fire window resize for the builder canvas.
+		 */
+		function layoutDesigner( triggerResize ) {
+			var $root = $( '#product-designer' );
+			var $main = $root.find( '.wrapper-memes-main' ).first();
+			var $sidebar = $root.find( '.view-images-memes-ar-amm' );
+			var $preview = $root.find( '.wrapper-memes-preview' ).first();
+			var $assets = $root.find( '.wrapper-amm-select-merge-images' ).first();
+
+			if ( ! $main.length ) {
+				return false;
+			}
+
+			if ( ! designerLayoutDone ) {
+				$main.append( $sidebar, $preview, $assets );
+				$main
+					.find(
+						'.wrapper-memes-preview-operations, .amm-text-boxes, .wrapper-memes-operations, .add_textbox, .form-generat-meme'
+					)
+					.remove();
+				designerLayoutDone = true;
+			}
+
+			if ( $preview.length && $preview.find( '.cpbwc-fullscreen-trigger' ).length === 0 ) {
+				var $fsTrigger = $(
+					'<div class="cpbwc-fullscreen-trigger" title="Full Screen"></div>'
+				);
+				$preview.append( $fsTrigger );
+
+				$fsTrigger.on( 'click', function () {
+					cpbwcToggleDesignerFullscreen( $main );
+				} );
+			}
+
+			if ( triggerResize ) {
+				$( window ).trigger( 'resize' );
+			}
+			return true;
+		}
+
+		/**
+		 * Boot builder and layout as soon as DOM is available.
+		 */
+		function bootDesigner() {
+			initializeBuilder();
+			layoutDesigner( false );
+		}
+
+		function initializeBuilder() {
+			if ( initialized ) {
+				return;
+			}
+
+			if (
+				! cpbwcHasValidAssetUrls( typeof cpbwc.images !== 'undefined' ? cpbwc.images : [] )
+			) {
+				showEmptyDesignState();
+				return;
+			}
+
+			$designer.imageMaker( {
+				templates: cpbwc.images,
+				merge_images: cpbwc.builders,
+				text_boxes_count: 0,
+				downloadGeneratedImage: false,
+				onInitialize() {
+					layoutDesigner( false );
+					cpbwcBindDesignerSelectionVisibility();
+				},
+				onLoad() {
+					layoutDesigner( true );
+					cpbwcKeepDesignerSelectionVisible();
+					hideDesignerSkeleton();
+				},
+			} );
+
+			initialized = true;
+		}
+
+		/**
+		 * Move the designer to the target element
+		 */
+		function moveDesigner() {
+			var $container = $( '.cpbwc-main-designer-container' ).first();
+			if ( $container.length === 0 ) {
+				return;
+			}
+
+			var $allGalleries = $(
+				'.woocommerce-product-gallery:not(.cpbwc-main-designer-container), ' +
+					'.images:not(.cpbwc-main-designer-container), ' +
+					'.wp-block-woocommerce-product-image-gallery, ' +
+					'.wc-block-components-product-image, ' +
+					'.woocommerce-product-gallery__wrapper:not(.cpbwc-main-designer-container *)'
+			);
+
+			if ( $allGalleries.length > 0 ) {
+				var $prime = $allGalleries.first();
+
+				$allGalleries.addClass( 'cpbwc-suppressed-gallery' ).hide();
+
+				$(
+					'.flex-control-nav, .woocommerce-product-gallery__trigger, .woocommerce-product-gallery__image'
+				).hide();
+				if (
+					! $container.parent().is( $prime.parent() ) ||
+					$prime.prev( '.cpbwc-main-designer-container' ).length === 0
+				) {
+					$container.insertBefore( $prime );
+				}
+			}
+
+			var $allContainers = $( '.cpbwc-main-designer-container' );
+			if ( $allContainers.length > 1 ) {
+				$allContainers.not( $container ).remove();
+			}
+
+			$container
+				.css( {
+					height: 'auto',
+					display: 'block',
+					position: 'relative',
+					'z-index': '10',
+				} )
+				.show();
+
+			/*
                  Toggle between Preview Mode and Designer Mode
                  */
-                if ($container.find('.cpbwc-design-preview-mode').length > 0) {
-                    $container.find('.cpbwc-design-preview-mode').show();
-                    $container.find('#product-designer').attr('style', 'display: none !important;').hide();
-                } else {
-                    $container.find('.cpbwc-design-preview-mode').hide();
-                    $container.find('#product-designer').show();
-                }
+			if ( $container.find( '.cpbwc-design-preview-mode' ).length > 0 ) {
+				$container.find( '.cpbwc-design-preview-mode' ).show();
+				$container.find( '#product-designer' ).addClass( 'cpbwc-hidden' ).hide();
+			} else {
+				$container.find( '.cpbwc-design-preview-mode' ).hide();
+				$container.find( '#product-designer' ).removeClass( 'cpbwc-hidden' ).show();
+				bootDesigner();
+			}
 
-                setTimeout(
-                    function () {
-                        initializeBuilder();
-                        var $main = $('.wrapper-memes-main');
-                        var $sidebar = $('.view-images-memes-ar-amm');
-                        var $preview = $('.wrapper-memes-preview');
-                        var $assets = $('.wrapper-amm-select-merge-images');
-                        var $ops = $('.wrapper-memes-preview-operations');
-                        var $text = $('.amm-text-boxes');
-                        var $addTextBtn = $('.add_textbox').first();
+			return true;
+		}
 
-                        if ($main.length) {
-                            $main.append($ops, $text, $sidebar, $preview, $assets);
-                            $text.css('display', 'none');
+		function attemptShellPosition() {
+			if ( moveDesigner() ) {
+				markShellReady();
+				return true;
+			}
+			return false;
+		}
 
-                            if ($addTextBtn.length && $ops.length) {
-                                $ops.append($addTextBtn);
-                            }
+		showDesignerSkeletonEarly();
 
-                            if ($('#cpbwc-back-btn').length === 0 && $ops.length) {
-                                var $backBtn = $('<button id="cpbwc-back-btn" class="btn" style="display: none;"> Back</button>');
-                                if ($addTextBtn.length) {
-                                    $addTextBtn.after($backBtn);
-                                } else {
-                                    $ops.append($backBtn);
-                                }
+		if ( ! attemptShellPosition() ) {
+			var attempts = 0;
+			var moveInterval = setInterval( function () {
+				attempts++;
+				if ( attemptShellPosition() || attempts > 30 ) {
+					clearInterval( moveInterval );
+					if ( ! shellReady ) {
+						markShellReady();
+					}
+					if ( attempts > 30 && ! initialized ) {
+						initializeBuilder();
+					}
+				}
+			}, 100 );
+		}
 
-                                $backBtn.on(
-                                    'click', function () {
-                                        $('body').removeClass('cpb-drawing-mode cpb-text-mode');
-                                        $('.amm-text-boxes').css('display', 'none');
-                                        $(this).hide();
-                                    }
-                                );
-                            }
+		/**
+		 * Add click event listeners for the add to cart button
+		 */
+		$( document ).on( 'click', '.single_add_to_cart_button', function ( e ) {
+			var $btn = $( this );
+			var $form = $btn.closest( 'form.cart' );
+			var $canvas = $( '.amm_canvas' ).first();
 
-                            if ($ops.length) {
-                                if ($('#amm-download-image-responsive').length === 0) {
-                                    var $downloadBtn = $('<button id="amm-download-image-responsive" class="btn">Download Image</button>');
-                                    $ops.append($downloadBtn);
+			if ( $btn.hasClass( 'cpbwc-processing' ) ) {
+				e.preventDefault();
+				return;
+			}
 
-                                    $downloadBtn.on(
-                                        'click', function () {
-                                            var $canvas = $('.amm_canvas').first();
-                                            if ($canvas.length > 0) {
-                                                var link = document.createElement('a');
-                                                link.download = 'custom-product-' + Date.now() + '.png';
-                                                link.href = $canvas[0].toDataURL('image/png');
-                                                link.click();
-                                            }
-                                        }
-                                    );
-                                }
+			if ( $btn.data( 'cpbwc-passed' ) ) {
+				setTimeout( function () {
+					$btn.data( 'cpbwc-passed', false );
+				}, 1000 );
+				return;
+			}
 
-                                if ($('#amm-reset-responsive').length === 0) {
-                                    var $resetBtn = $('<button id="amm-reset-responsive" class="btn">Reset</button>');
-                                    $ops.append($resetBtn);
+			if ( e.originalEvent === undefined ) {
+				return;
+			}
 
-                                    $resetBtn.on(
-                                        'click', function () {
-                                            if (confirm('Are you sure you want to reset the design?')) {
-                                                location.reload();
-                                            }
-                                        }
-                                    );
-                                }
+			if ( ! $designer.hasClass( 'amm_loaded' ) || $canvas.length === 0 ) {
+				return;
+			}
 
-                                if (typeof cpbwc.button_visibility !== 'undefined') {
-                                    var vis = cpbwc.button_visibility;
-                                    if (vis.hide_merge_image === '1') {
-                                        $('#amm-merge-image-trigger').hide();
-                                    }
-                                    if (vis.hide_draw === '1') {
-                                        $('#amm-brushes').hide();
-                                    }
-                                    if (vis.hide_preview === '1') {
-                                        $('#amm-preview-responsive').hide();
-                                    }
-                                    if (vis.hide_add_template === '1') {
-                                        $('#amm-upload-image-meme-responsive').hide();
-                                    }
-                                    if (vis.hide_add_textbox === '1') {
-                                        $('.add_textbox').hide();
-                                    }
-                                    if (vis.hide_download === '1') {
-                                        $('#amm-download-image-responsive').hide();
-                                    }
-                                    if (vis.hide_reset === '1') {
-                                        $('#amm-reset-responsive').hide();
-                                    }
-                                }
-                            }
+			e.preventDefault();
+			e.stopImmediatePropagation();
 
-                            if ($preview.find('.cpbwc-fullscreen-trigger').length === 0) {
-                                var $fsTrigger = $('<div class="cpbwc-fullscreen-trigger" title="Full Screen"></div>');
-                                $preview.append($fsTrigger);
+			$btn.prop( 'disabled', true ).addClass( 'cpbwc-processing' ).css( 'opacity', '0.7' );
+			if ( $btn.find( '.cpbwc-loader' ).length === 0 ) {
+				$btn.prepend( '<span class="cpbwc-loader"></span>' );
+			}
 
-                                $fsTrigger.on(
-                                    'click', function () {
-                                        $main.toggleClass('is-fullscreen');
-                                        if ($main.hasClass('is-fullscreen')) {
-                                            $('body').css('overflow', 'hidden');
-                                        } else {
-                                            $('body').css('overflow', '');
-                                        }
-                                        $(window).trigger('resize');
-                                        setTimeout(
-                                            function () {
-                                                $(window).trigger('resize');
-                                            }, 100
-                                        );
-                                    }
-                                );
-                            }
+			var productId =
+				$btn.val() ||
+				$form.find( '[name="add-to-cart"]' ).val() ||
+				$form.find( '[name="product_id"]' ).val() ||
+				$form.find( '[name="variation_id"]' ).val();
 
-                            /**
-                             * Add click event listeners for the brushes and stop brushing buttons
-                             */
-                            $(document).on(
-                                'click', '#amm-brushes', function () {
-                                    $('body').addClass('cpb-drawing-mode').removeClass('cpb-text-mode');
-                                }
-                            );
+			if ( ! productId ) {
+				var match = $( 'body' )
+					.attr( 'class' )
+					.match( /postid-(\d+)/ );
+				productId = match ? match[ 1 ] : null;
+			}
 
-                            /**
-                             * Add click event listeners for the stop brushing button
-                             */
-                            $(document).on(
-                                'click', '#amm-stop-brushing', function () {
-                                    $('body').removeClass('cpb-drawing-mode cpb-text-mode');
-                                }
-                            );
+			var dataURL = $canvas[ 0 ].toDataURL( 'image/png' );
 
-                            /**
-                             * Add click event listeners for the text box buttons
-                             */
-                            $(document).on(
-                                'click', '.add_textbox', function () {
-                                    $('body').addClass('cpb-text-mode').removeClass('cpb-drawing-mode');
-                                    $('.amm-text-boxes').css('display', 'flex');
-                                    $('#cpbwc-back-btn').show();
+			if ( productId ) {
+				localStorage.removeItem( 'cpbwc_design_' + productId );
+			}
 
-                                    setTimeout(
-                                        function () {
-                                            initTextboxCollapse();
-                                        }, 200
-                                    );
-                                }
-                            );
+			$.ajax( {
+				url: cpbwc.data.ajaxurl,
+				type: 'POST',
+				data: {
+					action: 'cpbwc-save-canvas',
+					token: cpbwc.data.token,
+					product_id: productId,
+					cart_hash: cpbwc.data.cart_hash,
+					image_url: dataURL,
+				},
+				success( response ) {
+					if ( response && response.data && response.data.cart_hash ) {
+						cpbwc.data.cart_hash = response.data.cart_hash;
+					}
+					if ( productId ) {
+						localStorage.removeItem( 'cpbwc_design_' + productId );
+						localStorage.removeItem( 'cpbwc_restored_' + productId );
+					}
+					cpbwcAddToCartAfterSave( $btn, $form, dataURL, productId );
+				},
+				error() {
+					cpbwcCleanAddToCartButton( $btn );
+				},
+			} );
+		} );
 
-                            /**
-                             * Add click event listeners for the remove text and delete text boxes buttons
-                             */
-                            $(document).on(
-                                'click', '.cpbwc-remove-text, .delete-text-boxes', function () {
-                                    setTimeout(
-                                        function () {
-                                            if ($('.wrapper-text').length === 0) {
-                                                $('body').removeClass('cpb-drawing-mode cpb-text-mode');
-                                                $('#cpbwc-back-btn').hide();
-                                                $('.amm-text-boxes').css('display', 'none');
-                                            }
-                                        }, 100
-                                    );
-                                }
-                            );
+		/**
+		 * Handle Reset Logic (Global)
+		 */
+		$( document ).on( 'click', '.cpbwc-reset-cross', function ( e ) {
+			e.preventDefault();
+			e.stopPropagation();
 
-                            setTimeout(
-                                function () {
-                                    initTextboxCollapse();
-                                }, 1000
-                            );
+			var $crossBtn = $( this );
 
-                            /**
-                             * Add click event listeners for the more options button
-                             */
-                            $(document).on(
-                                'click', '.moreOption', function (e) {
-                                    var $button = $(this);
+			if ( confirm( 'Are you sure you want to reset the design?' ) ) {
+				// Replace cross button with loader
+				var productId =
+					$crossBtn.data( 'product-id' ) ||
+					( cpbwc.data && cpbwc.data.product_id ) ||
+					$( 'body' )
+						.attr( 'class' )
+						.match( /postid-(\d+)/ )?.[ 1 ];
 
-                                    $('.moreOption').not($button).removeClass('opened');
-                                    $button.toggleClass('opened');
+				$crossBtn
+					.html( '<span class="cpbwc-loader"></span>' )
+					.removeClass( 'cpbwc-reset-cross' )
+					.addClass( 'cpbwc-reset-loader' );
 
-                                    if ($button.hasClass('opened')) {
-                                        setTimeout(
-                                            function () {
-                                                var $popup = $button.siblings('.wrapperRenderPopupMoreOptions');
-                                                if ($popup.length) {
-                                                    $popup.show();
-                                                    positionPopup($button, $popup);
+				// Delete canvas from backend (this also removes from cart)
+				$.ajax( {
+					url: cpbwc.data.ajaxurl,
+					type: 'POST',
+					data: {
+						action: 'cpbwc-delete-canvas',
+						token: cpbwc.data.token,
+						product_id: productId,
+					},
+					success( response ) {
+						// Clean up localStorage
+						if ( productId ) {
+							localStorage.removeItem( 'cpbwc_design_' + productId );
+							localStorage.removeItem( 'cpbwc_restored_' + productId );
+						}
 
-                                                    $popup.find('label').each(
-                                                        function () {
-                                                            var $label = $(this);
-                                                            if ($label.text().trim() === 'UperCase:') {
-                                                                $label.text('UpperCase:');
-                                                            }
-                                                        }
-                                                    );
-                                                } else {
-                                                    $button.removeClass('opened');
-                                                }
-                                            }, 100
-                                        );
-                                    } else {
-                                        $button.siblings('.wrapperRenderPopupMoreOptions').hide();
-                                    }
-                                }
-                            );
-
-                            /**
-                             * Add click event listeners for the document
-                             */
-                            $(document).on(
-                                'click', function (e) {
-                                    if (!$(e.target).closest('.moreOption, .wrapperRenderPopupMoreOptions').length) {
-                                        $('.moreOption').removeClass('opened');
-                                        $('.wrapperRenderPopupMoreOptions').fadeOut(200);
-                                    }
-                                }
-                            );
-
-                            /**
-                             * Position the popup
-                             */
-                            function positionPopup($button, $popup)
-                            {
-                                if (!$button.length || !$popup.length) { return;
-                                }
-
-                                var buttonRect = $button[0].getBoundingClientRect();
-                                var popupWidth = $popup.outerWidth();
-                                var popupHeight = $popup.outerHeight();
-                                var windowWidth = $(window).width();
-                                var top = buttonRect.top - popupHeight - 12;
-                                var left = buttonRect.left + (buttonRect.width / 2) - (popupWidth / 2);
-
-                                if (top < 10) {
-                                    top = buttonRect.bottom + 12;
-                                }
-
-                                if (left + popupWidth > windowWidth - 20) {
-                                    left = windowWidth - popupWidth - 20;
-                                }
-                                if (left < 20) {
-                                    left = 20;
-                                }
-
-                                $popup.css(
-                                    {
-                                        top: top + 'px',
-                                        left: left + 'px',
-                                        position: 'fixed',
-                                        display: 'flex'
-                                    }
-                                );
-                            }
-
-                            $(window).on(
-                                'scroll', function () {
-                                    var $popup = $('.wrapperRenderPopupMoreOptions:visible');
-                                    if ($popup.length) {
-                                        var $button = $('.moreOption.opened');
-                                        if ($button.length) {
-                                            positionPopup($button, $popup);
-                                        }
-                                    }
-                                }
-                            );
-                        }
-
-                        $(window).trigger('resize');
-                    }, 600
-                );
-
-                return true;
-            }
-
-            if (!moveDesigner()) {
-                var attempts = 0;
-                var moveInterval = setInterval(
-                    function () {
-                        attempts++;
-                        if (moveDesigner() || attempts > 20) {
-                            clearInterval(moveInterval);
-                            if (attempts > 20 && !initialized) {
-                                $('.cpbwc-main-designer-container').css({ 'opacity': '1', 'height': 'auto' }).show();
-                                initializeBuilder();
-                            }
-                        }
-                    }, 300
-                );
-            }
-
-            /**
-             * Add click event listeners for the add to cart button
-             */
-            $(document).on(
-                'click', '.single_add_to_cart_button', function (e) {
-                    var $btn = $(this);
-                    var $form = $btn.closest('form.cart');
-                    var $canvas = $('.amm_canvas').first();
-
-                    if ($btn.hasClass('cpbwc-processing')) {
-                        e.preventDefault();
-                        return;
-                    }
-
-                    if ($btn.data('cpbwc-passed')) {
-                        setTimeout(
-                            function () {
-                                $btn.data('cpbwc-passed', false); }, 1000
-                        );
-                        return;
-                    }
-
-                    if (e.originalEvent === undefined) {
-                        return;
-                    }
-
-                    if (!$designer.hasClass('amm_loaded') || $canvas.length === 0) {
-                        return;
-                    }
-
-                    e.preventDefault();
-                    e.stopImmediatePropagation();
-
-                    $btn.prop('disabled', true).addClass('cpbwc-processing').css('opacity', '0.7');
-                    if ($btn.find('.cpbwc-loader').length === 0) {
-                        $btn.prepend('<span class="cpbwc-loader"></span>');
-                    }
-
-                    var productId = $btn.val() ||
-                    $form.find('[name="add-to-cart"]').val() ||
-                    $form.find('[name="product_id"]').val() ||
-                    $form.find('[name="variation_id"]').val();
-
-                    if (!productId) {
-                        var match = $('body').attr('class').match(/postid-(\d+)/);
-                        productId = match ? match[1] : null;
-                    }
-
-                    var dataURL = $canvas[0].toDataURL('image/png');
-
-                    if (productId) {
-                        localStorage.removeItem('cpbwc_design_' + productId);
-                    }
-
-                    $.ajax(
-                        {
-                            url: cpbwc.data.ajaxurl,
-                            type: 'POST',
-                            data: {
-                                action: 'cpbwc-save-canvas',
-                                token: cpbwc.data.token,
-                                product_id: productId,
-                                cart_hash: cpbwc.data.cart_hash,
-                                image_url: dataURL
-                            },
-                            complete: function () {
-                                if (productId) {
-                                    localStorage.removeItem('cpbwc_design_' + productId);
-                                    localStorage.removeItem('cpbwc_restored_' + productId);
-                                }
-
-                                $btn.prop('disabled', false).removeClass('cpbwc-processing').css('opacity', '');
-
-                                $btn.data('cpbwc-passed', true);
-                                $btn.get(0).click();
-
-                                $btn.prop('disabled', true).removeClass('cpbwc-processing').css('opacity', '');
-
-                                setTimeout(
-                                    function () {
-                                        $btn.data('cpbwc-passed', false);
-                                    }, 1000
-                                );
-                            }
-                        }
-                    );
-                }
-            );
-
-            /**
-             * Handle Reset Logic (Global)
-             */
-            $(document).on(
-                'click', '.cpbwc-reset-cross', function (e) {
-                    e.preventDefault();
-                    e.stopPropagation();
-            
-                    var $crossBtn = $(this);
-            
-                    if (confirm('Are you sure you want to reset the design?')) {
-                        // Replace cross button with loader
-                        var productId = $crossBtn.data('product-id') || (cpbwc.data && cpbwc.data.product_id) || $('body').attr('class').match(/postid-(\d+)/)?.[1];
-                
-                        $crossBtn.html('<span class="cpbwc-loader"></span>').removeClass('cpbwc-reset-cross').addClass('cpbwc-reset-loader');
-
-                        // Delete canvas from backend (this also removes from cart)
-                        $.ajax(
-                            {
-                                url: cpbwc.data.ajaxurl,
-                                type: 'POST',
-                                data: {
-                                    action: 'cpbwc-delete-canvas',
-                                    token: cpbwc.data.token,
-                                    product_id: productId
-                                },
-                                success: function (response) {
-                                    // Clean up localStorage
-                                    if (productId) {
-                                        localStorage.removeItem('cpbwc_design_' + productId);
-                                        localStorage.removeItem('cpbwc_restored_' + productId);
-                                    }
-
-                                    // If cart was removed, update cart fragments before reload
-                                    if (response && response.data && response.data.cart_removed && typeof wc_add_to_cart_params !== 'undefined') {
-                                        $.ajax(
-                                            {
-                                                type: 'POST',
-                                                url: wc_add_to_cart_params.wc_ajax_url.toString().replace('%%endpoint%%', 'get_refreshed_fragments'),
-                                                data: {
-                                                    time: Date.now()
-                                                },
-                                                success: function (fragments) {
-                                                    if (fragments && fragments.fragments) {
-                                                        $.each(
-                                                            fragments.fragments, function (key, value) {
-                                                                $(key).replaceWith(value);
-                                                            }
-                                                        );
-                                                        $('body').trigger('wc_fragment_refresh');
-                                                        $('body').trigger('wc_update_cart');
-                                                    }
-                                                    // Reload page after updating fragments
-                                                    setTimeout(
-                                                        function () {
-                                                            location.reload();
-                                                        }, 300
-                                                    );
-                                                },
-                                                error: function () {
-                                                    // Reload even if fragment update fails
-                                                    location.reload();
-                                                }
-                                            }
-                                        );
-                                    } else {
-                                        // Reload page
-                                        location.reload();
-                                    }
-                                },
-                                error: function () {
-                                    // Clean up localStorage even on error
-                                    if (productId) {
-                                        localStorage.removeItem('cpbwc_design_' + productId);
-                                        localStorage.removeItem('cpbwc_restored_' + productId);
-                                    }
-                                    // Reload page
-                                    location.reload();
-                                }
-                            }
-                        );
-                    }
-                }
-            );
-        }
-    }
-);
+						// If cart was removed, update cart fragments before reload
+						if (
+							response &&
+							response.data &&
+							response.data.cart_removed &&
+							typeof wc_add_to_cart_params !== 'undefined'
+						) {
+							$.ajax( {
+								type: 'POST',
+								url: wc_add_to_cart_params.wc_ajax_url
+									.toString()
+									.replace( '%%endpoint%%', 'get_refreshed_fragments' ),
+								data: {
+									time: Date.now(),
+								},
+								success( fragments ) {
+									if ( fragments && fragments.fragments ) {
+										$.each( fragments.fragments, function ( key, value ) {
+											$( key ).replaceWith( value );
+										} );
+										$( 'body' ).trigger( 'wc_fragment_refresh' );
+										$( 'body' ).trigger( 'wc_update_cart' );
+									}
+									// Reload page after updating fragments
+									setTimeout( function () {
+										location.reload();
+									}, 300 );
+								},
+								error() {
+									// Reload even if fragment update fails
+									location.reload();
+								},
+							} );
+						} else {
+							// Reload page
+							location.reload();
+						}
+					},
+					error() {
+						// Clean up localStorage even on error
+						if ( productId ) {
+							localStorage.removeItem( 'cpbwc_design_' + productId );
+							localStorage.removeItem( 'cpbwc_restored_' + productId );
+						}
+						// Reload page
+						location.reload();
+					},
+				} );
+			}
+		} );
+	}
+} );

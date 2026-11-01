@@ -68,15 +68,32 @@
 .wrapper-memes-main .ui-resizable-nw,
 .wrapper-memes-main .ui-resizable-se,
 .wrapper-memes-main .ui-resizable-sw {
-    border: 1px solid #fff;
-    width: 15px;
-    height: 15px;
-    background-color: rgba(0, 0, 0, .6)
+    background: transparent;
+    filter: none;
+    -ms-filter: none;
+    width: 16px;
+    height: 16px;
+    border: none
+}
+
+.wrapper-memes-main .ui-resizable-nw {
+    border-top: 3px solid #5f5f5f;
+    border-left: 3px solid #5f5f5f
+}
+
+.wrapper-memes-main .ui-resizable-ne {
+    border-top: 3px solid #5f5f5f;
+    border-right: 3px solid #5f5f5f
+}
+
+.wrapper-memes-main .ui-resizable-sw {
+    border-bottom: 3px solid #5f5f5f;
+    border-left: 3px solid #5f5f5f
 }
 
 .wrapper-memes-main .ui-resizable-se {
-    margin-bottom: -6px;
-    margin-right: -4px
+    border-bottom: 3px solid #5f5f5f;
+    border-right: 3px solid #5f5f5f
 }
 
 .amm_canvas,
@@ -98,7 +115,7 @@
 
 #wrapper_canvas_background:hover .boxDR,
 #wrapper_canvas_background:hover .imageBoxDR {
-    opacity: 1 !important
+    opacity: 1
 }
 
 .wrapper-memes-preview .boxDR:hover,
@@ -135,7 +152,7 @@
     display: flex;
     align-items: center;
     position: relative;
-    overflow: visible !important;
+    overflow: visible;
 }
 
 .amm-brushes-picker,
@@ -212,13 +229,13 @@
     display: none;
     background: #ffffff;
     position: fixed;
-    left: 169px !important;
+    left: 169px;
     z-index: 999999;
     border-radius: 12px;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15), 0 0 1px rgba(0, 0, 0, 0.1);
     border: 1px solid #e2e8f0;
-    max-height: 400px !important;
-    overflow: visible !important;
+    max-height: 400px;
+    overflow: visible;
 }
 
 #colorSelectorBrushes div {
@@ -246,7 +263,7 @@
 }
 
 body {
-    text-align: inherit !important;
+    text-align: inherit;
     overflow: auto
 }
 
@@ -343,7 +360,7 @@ body {
 
 .wrapperInputUpperCase label,
 .wrapperInputShadow label {
-    margin-bottom: 0 !important;
+    margin-bottom: 0;
 }
 
 .amm-text-boxes,
@@ -356,9 +373,9 @@ body {
 }
 
 .wrapper-amm-stop-brushes.show {
-    display: -webkit-box !important;
-    display: -ms-flexbox !important;
-    display: flex !important;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
     justify-content: center
 }
 
@@ -388,12 +405,12 @@ input#amm-clear-brush {
 /* Ensure parent wrapper doesn't clip the popup */
 .wrapper-text {
     position: relative;
-    overflow: visible !important;
+    overflow: visible;
 }
 
 /* Popup visibility */
 .wrapperRenderPopupMoreOptions.show {
-    display: block !important;
+    display: block;
 }
 
 /* More Options button container positioning */
@@ -409,16 +426,16 @@ input#amm-clear-brush {
 
 .delete-box-amm,
 .moreOption {
-    display: inline-block !important;
+    display: inline-block;
     background-position: center;
     background-repeat: no-repeat;
-    background-color: transparent !important
+    background-color: transparent
 }
 
 .stButton .stFb,
 .stButton .stMainServices,
 .stButton .stTwbutton {
-    height: 22px !important
+    height: 22px
 }
 
 .view-id-memes {
@@ -491,19 +508,19 @@ input#amm-clear-brush {
 
 .wrapper-select-merge-image-amm img {
     display: inherit;
-    width: 100px !important
+    width: 100px
 }
 
 .wrapper_thumbnail_meme img {
-    width: 100px !important
+    width: 100px
 }
 
 .ui-resizable-se {
     cursor: se-resize;
-    width: 12px;
-    height: 12px;
-    right: 1px;
-    bottom: 1px
+    width: 9px;
+    height: 9px;
+    right: -5px;
+    bottom: -5px
 }
 
 .ui-resizable-sw {
@@ -558,6 +575,36 @@ input#amm-clear-brush {
     background-color: #fff
 }
 
+.ui-resizable-handle {
+    border: none;
+    background: transparent
+}
+
+.ui-resizable-nw {
+    border-top: 3px solid #5f5f5f;
+    border-left: 3px solid #5f5f5f
+}
+
+.ui-resizable-ne {
+    border-top: 3px solid #5f5f5f;
+    border-right: 3px solid #5f5f5f
+}
+
+.ui-resizable-sw {
+    border-bottom: 3px solid #5f5f5f;
+    border-left: 3px solid #5f5f5f
+}
+
+.ui-resizable-se {
+    border-bottom: 3px solid #5f5f5f;
+    border-right: 3px solid #5f5f5f
+}
+
+.wrapper_select_image_amm img {
+    width: 100%;
+    border-radius: 6px
+}
+
 @media only screen and (max-width:800px) {
     body {
         width: 100%
@@ -574,11 +621,11 @@ input#amm-clear-brush {
     }
 
     .wrapperRenderPopupMoreOptions {
-        margin-top: 0 !important;
+        margin-top: 0;
         top: 50%;
         position: fixed;
         border: 1px solid grey;
         width: 90%;
-        left: 5% !important
+        left: 5%
     }
 }
