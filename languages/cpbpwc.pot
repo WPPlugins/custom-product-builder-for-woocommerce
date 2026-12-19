@@ -1,0 +1,881 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Custom Product Builder Premium\n"
+"Report-Msgid-Bugs-To: https://www.coderpress.co/\n"
+"POT-Creation-Date: 2026-06-24 11:35+0000\n"
+"PO-Revision-Date: 2026-06-24 11:35+0000\n"
+"Last-Translator: CoderPress\n"
+"Language-Team: Spanish\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: cpbpwc build-translations.php\n"
+msgid "\"Everything works as it should, fantastic support. Requests and plugin customization fulfilled in a few moments.\""
+msgstr ""
+
+msgid "AI Creative"
+msgstr ""
+
+msgid "AI Creative Tool"
+msgstr ""
+
+msgid "AI Creative Tool Settings"
+msgstr ""
+
+msgid "AI Generated"
+msgstr ""
+
+msgid "AI Image Generator"
+msgstr ""
+
+msgid "AI Tool is not configured correctly."
+msgstr ""
+
+msgid "Add Background Image"
+msgstr ""
+
+msgid "Add Color"
+msgstr ""
+
+msgid "Add Image"
+msgstr ""
+
+msgid "Add Template"
+msgstr ""
+
+msgid "Add Text"
+msgstr ""
+
+msgid "Add TextBox"
+msgstr ""
+
+msgid "Add a canvas, then use Manage views to label each side (Front, Back, Left, Right, etc.) and assign an image for each. The first view is shown as the thumbnail here."
+msgstr ""
+
+msgid "Add font"
+msgstr ""
+
+msgid "Add images that customers can place and resize on top of the canvas."
+msgstr ""
+
+msgid "Add one row per view, pick an image, and choose or create a label. The first row is the main thumbnail in the grid. Labels you add are kept for this product only."
+msgstr ""
+
+msgid "Add to cart"
+msgstr ""
+
+msgid "Add view"
+msgstr ""
+
+msgid "Added to every user prompt for better AI results."
+msgstr ""
+
+msgid "Adding…"
+msgstr ""
+
+msgid "Admin console"
+msgstr ""
+
+msgid "Advanced Builder"
+msgstr ""
+
+msgid "All Colors"
+msgstr ""
+
+msgid "All product views"
+msgstr ""
+
+msgid "All time"
+msgstr ""
+
+msgid "All views"
+msgstr ""
+
+msgid "Allow customers to generate images using AI in the builder."
+msgstr ""
+
+msgid "Apply"
+msgstr ""
+
+msgid "Assets"
+msgstr ""
+
+msgid "Average per design order"
+msgstr ""
+
+msgid "Average sales"
+msgstr ""
+
+msgid "Avg. Order Value"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Back to shop"
+msgstr ""
+
+msgid "Billing address"
+msgstr ""
+
+msgid "Bottom Text"
+msgstr ""
+
+msgid "Builder Products"
+msgstr ""
+
+msgid "Builder Template"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Canvas Backgrounds"
+msgstr ""
+
+msgid "Canvas Loading"
+msgstr ""
+
+msgid "Canvas not ready, please wait a moment."
+msgstr ""
+
+msgid "Canvas views"
+msgstr ""
+
+msgid "Changelog"
+msgstr ""
+
+msgid "Choose which colors customers can pick for text fill on the product page. Outline color always uses the full color picker."
+msgstr ""
+
+msgid "Click an image to view full size"
+msgstr ""
+
+msgid "Click image to view full size"
+msgstr ""
+
+msgid "Click to view full size"
+msgstr ""
+
+msgid "Clipart & Elements"
+msgstr ""
+
+msgid "Cliparts"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Collapse"
+msgstr ""
+
+msgid "Completed"
+msgstr ""
+
+msgid "Completed & in-progress design orders"
+msgstr ""
+
+msgid "Configure Builder"
+msgstr ""
+
+msgid "Configure Builder Features"
+msgstr ""
+
+msgid "Configure Designer"
+msgstr ""
+
+msgid "Configure OpenAI DALL-E integration for AI image generation."
+msgstr ""
+
+msgid "Configure default settings for the TextBox feature on the product page."
+msgstr ""
+
+msgid "Contact Support"
+msgstr ""
+
+msgid "Could not add to cart."
+msgstr ""
+
+msgid "Could not export design image. Please disable Jetpack Site Accelerator for this product page and try again."
+msgstr ""
+
+msgid "Could not load dashboard data. Please refresh the page."
+msgstr ""
+
+msgid "Could not load settings. Please refresh the page."
+msgstr ""
+
+msgid "Could not save settings. Please try again."
+msgstr ""
+
+msgid "Create Builder Product"
+msgstr ""
+
+msgid "Create personalized products and track design orders from this dashboard."
+msgstr ""
+
+msgid "Custom Design"
+msgstr ""
+
+msgid "Custom Design Preview"
+msgstr ""
+
+msgid "Custom Orders"
+msgstr ""
+
+msgid "Custom Product Builder"
+msgstr ""
+
+msgid "Custom Product Builder Order Assets"
+msgstr ""
+
+msgid "Custom design"
+msgstr ""
+
+msgid "Custom design orders overview — last 7 days"
+msgstr ""
+
+msgid "Customer"
+msgstr ""
+
+msgid "Customers will be charged this amount when using this feature."
+msgstr ""
+
+msgid "Customize Your Design"
+msgstr ""
+
+msgid "Dark mode"
+msgstr ""
+
+msgid "Dashboard"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Date range"
+msgstr ""
+
+msgid "Default Prompt Prefix"
+msgstr ""
+
+msgid "Design & Assets"
+msgstr ""
+
+msgid "Design view"
+msgstr ""
+
+msgid "Design views"
+msgstr ""
+
+msgid "Design your products on a visual canvas."
+msgstr ""
+
+msgid "Documentation"
+msgstr ""
+
+msgid "Documentation, tutorials, and support for Custom Product Builder."
+msgstr ""
+
+msgid "Done"
+msgstr ""
+
+msgid "Download"
+msgstr ""
+
+msgid "Download Image"
+msgstr ""
+
+msgid "Download design & assets (.zip)"
+msgstr ""
+
+msgid "Draft"
+msgstr ""
+
+msgid "Drag/resize the blue box to define where customers can place logos on this background. If this canvas has multiple views, use the thumbnails below to set a different area for each image."
+msgstr ""
+
+msgid "Draw"
+msgstr ""
+
+msgid "Edit logo restriction"
+msgstr ""
+
+msgid "Enable AI Creative Tool"
+msgstr ""
+
+msgid "Enable Builder"
+msgstr ""
+
+msgid "Enable Custom Price"
+msgstr ""
+
+msgid "Enable the builder on your products"
+msgstr ""
+
+msgid "Enable to show the add template button"
+msgstr ""
+
+msgid "Enable to show the custom text addition button"
+msgstr ""
+
+msgid "Enable to show the design preview button"
+msgstr ""
+
+msgid "Enable to show the download image button"
+msgstr ""
+
+msgid "Enable to show the draw button"
+msgstr ""
+
+msgid "Enable to show the merge/add clipart elements button"
+msgstr ""
+
+msgid "Enable to show the reset button"
+msgstr ""
+
+msgid "Enter Custom Label Here"
+msgstr ""
+
+msgid "Enter Text"
+msgstr ""
+
+msgid "Enter your API key"
+msgstr ""
+
+msgid "Failed"
+msgstr ""
+
+msgid "Failed to generate image."
+msgstr ""
+
+msgid "Feature Request"
+msgstr ""
+
+msgid "File upload failed"
+msgstr ""
+
+msgid "Font Family"
+msgstr ""
+
+msgid "Font families for TextBox"
+msgstr ""
+
+msgid "For WooCommerce"
+msgstr ""
+
+msgid "Front"
+msgstr ""
+
+msgid "GETTING STARTED"
+msgstr ""
+
+msgid "General"
+msgstr ""
+
+msgid "Generate"
+msgstr ""
+
+msgid "Generate high-quality images using AI and add them to your design."
+msgstr ""
+
+msgid "Get help from our expert team"
+msgstr ""
+
+msgid "Get started in 5 minutes"
+msgstr ""
+
+msgid "Good afternoon"
+msgstr ""
+
+msgid "Good evening"
+msgstr ""
+
+msgid "Good morning"
+msgstr ""
+
+msgid "Guest"
+msgstr ""
+
+msgid "H %"
+msgstr ""
+
+msgid "Help & Docs"
+msgstr ""
+
+msgid "If off, the Shadow option will be hidden on the frontend text controls."
+msgstr ""
+
+msgid "If off, the UpperCase option will be hidden on the frontend text controls."
+msgstr ""
+
+msgid "If on, customers can choose any color on the product page. If off, only the selected colors below are available for text."
+msgstr ""
+
+msgid "In order to user Custom Product Builder Pro, Deactivate Custom Product Builder For WooCommerce"
+msgstr ""
+
+msgid "In order to user Custom Product Builder, Make sure you've"
+msgstr ""
+
+msgid "Installed and Activated."
+msgstr ""
+
+msgid "Invalid Post ID"
+msgstr ""
+
+msgid "Invalid date range."
+msgstr ""
+
+msgid "Invalid image data"
+msgstr ""
+
+msgid "Invalid product"
+msgstr ""
+
+msgid "Invalid session"
+msgstr ""
+
+msgid "Jordan Davies"
+msgstr ""
+
+msgid "Last 14 days"
+msgstr ""
+
+msgid "Last 30 days"
+msgstr ""
+
+msgid "Last 7 days"
+msgstr ""
+
+msgid "Last 7 days — orders with custom designs"
+msgstr ""
+
+msgid "Last 90 days"
+msgstr ""
+
+msgid "Leave blank to keep current key"
+msgstr ""
+
+msgid "Lifetime revenue from design orders"
+msgstr ""
+
+msgid "Light mode"
+msgstr ""
+
+msgid "Loading dashboard…"
+msgstr ""
+
+msgid "Loading font library…"
+msgstr ""
+
+msgid "Logo Placement Restriction"
+msgstr ""
+
+msgid "Manage views"
+msgstr ""
+
+msgid "Merge Image"
+msgstr ""
+
+msgid "More"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "Next month"
+msgstr ""
+
+msgid "Next view"
+msgstr ""
+
+msgid "Next year"
+msgstr ""
+
+msgid "Next years"
+msgstr ""
+
+msgid "No custom design orders yet."
+msgstr ""
+
+msgid "No design assets configured. Please add canvas images or elements in the builder settings."
+msgstr ""
+
+msgid "No design files or assets found for this order."
+msgstr ""
+
+msgid "No fonts found."
+msgstr ""
+
+msgid "No recent activity."
+msgstr ""
+
+msgid "No revenue data for this period."
+msgstr ""
+
+msgid "No saved design found."
+msgstr ""
+
+msgid "Open AI Tool"
+msgstr ""
+
+msgid "Open in WooCommerce"
+msgstr ""
+
+msgid "OpenAI API Key"
+msgstr ""
+
+msgid "Order"
+msgstr ""
+
+msgid "Order completion"
+msgstr ""
+
+msgid "Order details"
+msgstr ""
+
+msgid "Order items"
+msgstr ""
+
+msgid "Order not found."
+msgstr ""
+
+msgid "Orders Activity"
+msgstr ""
+
+msgid "Orders by Status"
+msgstr ""
+
+msgid "Orders that include at least one personalized product design."
+msgstr ""
+
+msgid "Orders with Designs"
+msgstr ""
+
+msgid "Other"
+msgstr ""
+
+msgid "Owner, Print District Co."
+msgstr ""
+
+msgid "Pending"
+msgstr ""
+
+msgid "Preview"
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "Previous month"
+msgstr ""
+
+msgid "Previous view"
+msgstr ""
+
+msgid "Previous year"
+msgstr ""
+
+msgid "Previous years"
+msgstr ""
+
+msgid "Price (0)"
+msgstr ""
+
+msgid "Processing"
+msgstr ""
+
+msgid "Product Builder"
+msgstr ""
+
+msgid "Product Builder dashboard assets are missing. Run npm run build in the plugin folder."
+msgstr ""
+
+msgid "Product Builder · Custom Orders"
+msgstr ""
+
+msgid "Product Builder · Dashboard"
+msgstr ""
+
+msgid "Product Builder · Help & Docs"
+msgstr ""
+
+msgid "Product Builder · Settings"
+msgstr ""
+
+msgid "Product view"
+msgstr ""
+
+msgid "Products with designer enabled"
+msgstr ""
+
+msgid "Prompt is required."
+msgstr ""
+
+msgid "Read the guide"
+msgstr ""
+
+msgid "Recent Orders"
+msgstr ""
+
+msgid "Recent activity"
+msgstr ""
+
+msgid "Redo"
+msgstr ""
+
+msgid "Refunded"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Remove color"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "Revenue Overview"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Save changes"
+msgstr ""
+
+msgid "Saving…"
+msgstr ""
+
+msgid "Search Google Fonts"
+msgstr ""
+
+msgid "Search Google Fonts…"
+msgstr ""
+
+msgid "Security check failed"
+msgstr ""
+
+msgid "Security check failed. Please refresh the page and try again."
+msgstr ""
+
+msgid "See what's new in each release"
+msgstr ""
+
+msgid "Select Google Font families available on the product page TextBox."
+msgstr ""
+
+msgid "Select a month."
+msgstr ""
+
+msgid "Select a start date, then an end date."
+msgstr ""
+
+msgid "Select a year."
+msgstr ""
+
+msgid "Select at least one font family."
+msgstr ""
+
+msgid "Selected Colors for Text"
+msgstr ""
+
+msgid "Set AI Variation"
+msgstr ""
+
+msgid "Set Variation"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Settings saved successfully!"
+msgstr ""
+
+msgid "Settings saved successfully."
+msgstr ""
+
+msgid "Shadow"
+msgstr ""
+
+msgid "Show AI Creative Tool"
+msgstr ""
+
+msgid "Show Clipart Button"
+msgstr ""
+
+msgid "Show Download Button"
+msgstr ""
+
+msgid "Show Draw Tool"
+msgstr ""
+
+msgid "Show Preview Button"
+msgstr ""
+
+msgid "Show Reset Design Button"
+msgstr ""
+
+msgid "Show Templates Button"
+msgstr ""
+
+msgid "Show Text Button"
+msgstr ""
+
+msgid "Simple Builder"
+msgstr ""
+
+msgid "Simple builder, native experience, Fast, clean, and theme-friendly."
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Step 1: Choose Builder Template"
+msgstr ""
+
+msgid "Step-by-step guides for every feature"
+msgstr ""
+
+msgid "Stop Brushing"
+msgstr ""
+
+msgid "Success rate"
+msgstr ""
+
+msgid "Suggest improvements for the plugin"
+msgstr ""
+
+msgid "Support"
+msgstr ""
+
+msgid "Switch view"
+msgstr ""
+
+msgid "Template only — design on canvas"
+msgstr ""
+
+msgid "TextBox Settings"
+msgstr ""
+
+msgid "TextBox fonts and AI creative tool configuration"
+msgstr ""
+
+msgid "Toggle which features should be enabled to customers on the product page."
+msgstr ""
+
+msgid "Top Text"
+msgstr ""
+
+msgid "Total"
+msgstr ""
+
+msgid "Total Revenue"
+msgstr ""
+
+msgid "Undo"
+msgstr ""
+
+msgid "Upload Canvas"
+msgstr ""
+
+msgid "Upload Clipart Image"
+msgstr ""
+
+msgid "Upload Element"
+msgstr ""
+
+msgid "Upload Variation Image"
+msgstr ""
+
+msgid "Uploaded asset"
+msgstr ""
+
+msgid "Uploads"
+msgstr ""
+
+msgid "Upper Case"
+msgstr ""
+
+msgid "UpperCase"
+msgstr ""
+
+msgid "Variations"
+msgstr ""
+
+msgid "View"
+msgstr ""
+
+msgid "View Documentation"
+msgstr ""
+
+msgid "View all"
+msgstr ""
+
+msgid "View design & assets"
+msgstr ""
+
+msgid "View orders"
+msgstr ""
+
+msgid "W %"
+msgstr ""
+
+msgid "Watch a quick walkthrough of how to enable the builder, upload canvases, and publish your first customizable product."
+msgstr ""
+
+msgid "Watch tutorial"
+msgstr ""
+
+msgid "WooCommerce"
+msgstr ""
+
+msgid "WooCommerce is not available."
+msgstr ""
+
+msgid "X %"
+msgstr ""
+
+msgid "Y %"
+msgstr ""
+
+msgid "You do not have permission to access this page."
+msgstr ""
+
+msgid "You do not have permission to edit this product."
+msgstr ""
+
+msgid "Your Custom Design:"
+msgstr ""
+
+msgid "Your OpenAI API key for DALL-E image generation."
+msgstr ""
+
+msgid "Zip support is not available on this server."
+msgstr ""
+
+msgid "Zoom in"
+msgstr ""
+
+msgid "Zoom out"
+msgstr ""
+
+msgid "e.g., A beautiful cat in space..."
+msgstr ""
+
+msgid "peak day"
+msgstr ""
+
+msgid "placed design order"
+msgstr ""
+

@@ -1,0 +1,881 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Custom Product Builder Premium\n"
+"Report-Msgid-Bugs-To: https://www.coderpress.co/\n"
+"POT-Creation-Date: 2026-06-24 11:35+0000\n"
+"PO-Revision-Date: 2026-06-24 11:35+0000\n"
+"Last-Translator: CoderPress\n"
+"Language-Team: Spanish\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: cpbpwc build-translations.php\n"
+msgid "\"Everything works as it should, fantastic support. Requests and plugin customization fulfilled in a few moments.\""
+msgstr "\"Todo funciona como debería, soporte fantástico. Solicitudes y personalización del plugin resueltas en pocos momentos.\""
+
+msgid "AI Creative"
+msgstr "Creatividad IA"
+
+msgid "AI Creative Tool"
+msgstr "Herramienta creativa IA"
+
+msgid "AI Creative Tool Settings"
+msgstr "Ajustes de herramienta creativa IA"
+
+msgid "AI Generated"
+msgstr "Generado por IA"
+
+msgid "AI Image Generator"
+msgstr "Generador de imágenes IA"
+
+msgid "AI Tool is not configured correctly."
+msgstr "La herramienta IA no está configurada correctamente."
+
+msgid "Add Background Image"
+msgstr "Añadir imagen de fondo"
+
+msgid "Add Color"
+msgstr "Añadir color"
+
+msgid "Add Image"
+msgstr "Añadir imagen"
+
+msgid "Add Template"
+msgstr "Añadir plantilla"
+
+msgid "Add Text"
+msgstr "Añadir texto"
+
+msgid "Add TextBox"
+msgstr "Añadir cuadro de texto"
+
+msgid "Add a canvas, then use Manage views to label each side (Front, Back, Left, Right, etc.) and assign an image for each. The first view is shown as the thumbnail here."
+msgstr "Añade un lienzo y usa Gestionar vistas para etiquetar cada lado (Frontal, Trasera, Izquierda, Derecha, etc.) y asignar una imagen a cada uno. La primera vista se muestra como miniatura aquí."
+
+msgid "Add font"
+msgstr "Añadir fuente"
+
+msgid "Add images that customers can place and resize on top of the canvas."
+msgstr "Añade imágenes que los clientes puedan colocar y redimensionar sobre el lienzo."
+
+msgid "Add one row per view, pick an image, and choose or create a label. The first row is the main thumbnail in the grid. Labels you add are kept for this product only."
+msgstr "Añade una fila por vista, elige una imagen y selecciona o crea una etiqueta. La primera fila es la miniatura principal en la cuadrícula. Las etiquetas que añadas se guardan solo para este producto."
+
+msgid "Add to cart"
+msgstr "Añadir al carrito"
+
+msgid "Add view"
+msgstr "Añadir vista"
+
+msgid "Added to every user prompt for better AI results."
+msgstr "Se añade a cada prompt del usuario para obtener mejores resultados de IA."
+
+msgid "Adding…"
+msgstr "Añadiendo…"
+
+msgid "Admin console"
+msgstr "Consola de administración"
+
+msgid "Advanced Builder"
+msgstr "Constructor avanzado"
+
+msgid "All Colors"
+msgstr "Todos los colores"
+
+msgid "All product views"
+msgstr "Todas las vistas del producto"
+
+msgid "All time"
+msgstr "Todo el tiempo"
+
+msgid "All views"
+msgstr "Todas las vistas"
+
+msgid "Allow customers to generate images using AI in the builder."
+msgstr "Permitir a los clientes generar imágenes con IA en el constructor."
+
+msgid "Apply"
+msgstr "Aplicar"
+
+msgid "Assets"
+msgstr "Recursos"
+
+msgid "Average per design order"
+msgstr "Promedio por pedido de diseño"
+
+msgid "Average sales"
+msgstr "Ventas promedio"
+
+msgid "Avg. Order Value"
+msgstr "Valor medio del pedido"
+
+msgid "Back"
+msgstr "Atrás"
+
+msgid "Back to shop"
+msgstr "Volver a la tienda"
+
+msgid "Billing address"
+msgstr "Dirección de facturación"
+
+msgid "Bottom Text"
+msgstr "Texto inferior"
+
+msgid "Builder Products"
+msgstr "Productos con constructor"
+
+msgid "Builder Template"
+msgstr "Plantilla del constructor"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Canvas Backgrounds"
+msgstr "Fondos del lienzo"
+
+msgid "Canvas Loading"
+msgstr "Cargando lienzo"
+
+msgid "Canvas not ready, please wait a moment."
+msgstr "El lienzo no está listo, espera un momento."
+
+msgid "Canvas views"
+msgstr "Vistas del lienzo"
+
+msgid "Changelog"
+msgstr "Registro de cambios"
+
+msgid "Choose which colors customers can pick for text fill on the product page. Outline color always uses the full color picker."
+msgstr "Elige qué colores pueden seleccionar los clientes para el relleno del texto en la página del producto. El color del contorno siempre usa el selector completo."
+
+msgid "Click an image to view full size"
+msgstr "Haz clic en una imagen para verla a tamaño completo"
+
+msgid "Click image to view full size"
+msgstr "Haz clic en la imagen para verla a tamaño completo"
+
+msgid "Click to view full size"
+msgstr "Haz clic para ver a tamaño completo"
+
+msgid "Clipart & Elements"
+msgstr "Clipart y elementos"
+
+msgid "Cliparts"
+msgstr "Cliparts"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Collapse"
+msgstr "Contraer"
+
+msgid "Completed"
+msgstr "Completado"
+
+msgid "Completed & in-progress design orders"
+msgstr "Pedidos de diseño completados y en curso"
+
+msgid "Configure Builder"
+msgstr "Configurar constructor"
+
+msgid "Configure Builder Features"
+msgstr "Configurar funciones del constructor"
+
+msgid "Configure Designer"
+msgstr "Configurar diseñador"
+
+msgid "Configure OpenAI DALL-E integration for AI image generation."
+msgstr "Configura la integración de OpenAI DALL-E para la generación de imágenes con IA."
+
+msgid "Configure default settings for the TextBox feature on the product page."
+msgstr "Configura los ajustes predeterminados de la función TextBox en la página del producto."
+
+msgid "Contact Support"
+msgstr "Contactar soporte"
+
+msgid "Could not add to cart."
+msgstr "No se pudo añadir al carrito."
+
+msgid "Could not export design image. Please disable Jetpack Site Accelerator for this product page and try again."
+msgstr "No se pudo exportar la imagen del diseño. Desactiva el acelerador de sitio de Jetpack en esta página de producto e inténtalo de nuevo."
+
+msgid "Could not load dashboard data. Please refresh the page."
+msgstr "No se pudieron cargar los datos del panel. Actualiza la página."
+
+msgid "Could not load settings. Please refresh the page."
+msgstr "No se pudieron cargar los ajustes. Actualiza la página."
+
+msgid "Could not save settings. Please try again."
+msgstr "No se pudieron guardar los ajustes. Inténtalo de nuevo."
+
+msgid "Create Builder Product"
+msgstr "Crear producto con constructor"
+
+msgid "Create personalized products and track design orders from this dashboard."
+msgstr "Crea productos personalizados y haz seguimiento de los pedidos de diseño desde este panel."
+
+msgid "Custom Design"
+msgstr "Diseño personalizado"
+
+msgid "Custom Design Preview"
+msgstr "Vista previa del diseño personalizado"
+
+msgid "Custom Orders"
+msgstr "Pedidos personalizados"
+
+msgid "Custom Product Builder"
+msgstr "Constructor de productos personalizados"
+
+msgid "Custom Product Builder Order Assets"
+msgstr "Recursos del pedido del constructor de productos"
+
+msgid "Custom design"
+msgstr "Diseño personalizado"
+
+msgid "Custom design orders overview — last 7 days"
+msgstr "Resumen de pedidos de diseño personalizado — últimos 7 días"
+
+msgid "Customer"
+msgstr "Cliente"
+
+msgid "Customers will be charged this amount when using this feature."
+msgstr "A los clientes se les cobrará este importe al usar esta función."
+
+msgid "Customize Your Design"
+msgstr "Personalizalo aquí"
+
+msgid "Dark mode"
+msgstr "Modo oscuro"
+
+msgid "Dashboard"
+msgstr "Panel"
+
+msgid "Date"
+msgstr "Fecha"
+
+msgid "Date range"
+msgstr "Rango de fechas"
+
+msgid "Default Prompt Prefix"
+msgstr "Prefijo de prompt predeterminado"
+
+msgid "Design & Assets"
+msgstr "Diseño y recursos"
+
+msgid "Design view"
+msgstr "Vista de diseño"
+
+msgid "Design views"
+msgstr "Vistas de diseño"
+
+msgid "Design your products on a visual canvas."
+msgstr "Diseña tus productos en un lienzo visual."
+
+msgid "Documentation"
+msgstr "Documentación"
+
+msgid "Documentation, tutorials, and support for Custom Product Builder."
+msgstr "Documentación, tutoriales y soporte para el Constructor de productos personalizados."
+
+msgid "Done"
+msgstr "Hecho"
+
+msgid "Download"
+msgstr "Descargar"
+
+msgid "Download Image"
+msgstr "Descargar imagen"
+
+msgid "Download design & assets (.zip)"
+msgstr "Descargar diseño y recursos (.zip)"
+
+msgid "Draft"
+msgstr "Borrador"
+
+msgid "Drag/resize the blue box to define where customers can place logos on this background. If this canvas has multiple views, use the thumbnails below to set a different area for each image."
+msgstr "Arrastra/redimensiona el cuadro azul para definir dónde los clientes pueden colocar logos en este fondo. Si este lienzo tiene varias vistas, usa las miniaturas de abajo para definir un área distinta en cada imagen."
+
+msgid "Draw"
+msgstr "Dibujar"
+
+msgid "Edit logo restriction"
+msgstr "Editar restricción de logo"
+
+msgid "Enable AI Creative Tool"
+msgstr "Activar herramienta creativa IA"
+
+msgid "Enable Builder"
+msgstr "Activar constructor"
+
+msgid "Enable Custom Price"
+msgstr "Activar precio personalizado"
+
+msgid "Enable the builder on your products"
+msgstr "Activa el constructor en tus productos"
+
+msgid "Enable to show the add template button"
+msgstr "Activar para mostrar el botón de añadir plantilla"
+
+msgid "Enable to show the custom text addition button"
+msgstr "Activar para mostrar el botón de añadir texto personalizado"
+
+msgid "Enable to show the design preview button"
+msgstr "Activar para mostrar el botón de vista previa del diseño"
+
+msgid "Enable to show the download image button"
+msgstr "Activar para mostrar el botón de descargar imagen"
+
+msgid "Enable to show the draw button"
+msgstr "Activar para mostrar el botón de dibujar"
+
+msgid "Enable to show the merge/add clipart elements button"
+msgstr "Activar para mostrar el botón de añadir clipart"
+
+msgid "Enable to show the reset button"
+msgstr "Activar para mostrar el botón de restablecer"
+
+msgid "Enter Custom Label Here"
+msgstr "Introduce etiqueta personalizada aquí"
+
+msgid "Enter Text"
+msgstr "Introduce texto"
+
+msgid "Enter your API key"
+msgstr "Introduce tu clave API"
+
+msgid "Failed"
+msgstr "Fallido"
+
+msgid "Failed to generate image."
+msgstr "No se pudo generar la imagen."
+
+msgid "Feature Request"
+msgstr "Solicitud de función"
+
+msgid "File upload failed"
+msgstr "Error al subir el archivo"
+
+msgid "Font Family"
+msgstr "Familia de fuente"
+
+msgid "Font families for TextBox"
+msgstr "Familias de fuente para TextBox"
+
+msgid "For WooCommerce"
+msgstr "Para WooCommerce"
+
+msgid "Front"
+msgstr "Frontal"
+
+msgid "GETTING STARTED"
+msgstr "PRIMEROS PASOS"
+
+msgid "General"
+msgstr "General"
+
+msgid "Generate"
+msgstr "Generar"
+
+msgid "Generate high-quality images using AI and add them to your design."
+msgstr "Genera imágenes de alta calidad con IA y añádelas a tu diseño."
+
+msgid "Get help from our expert team"
+msgstr "Obtén ayuda de nuestro equipo experto"
+
+msgid "Get started in 5 minutes"
+msgstr "Empieza en 5 minutos"
+
+msgid "Good afternoon"
+msgstr "Buenas tardes"
+
+msgid "Good evening"
+msgstr "Buenas noches"
+
+msgid "Good morning"
+msgstr "Buenos días"
+
+msgid "Guest"
+msgstr "Invitado"
+
+msgid "H %"
+msgstr "A %"
+
+msgid "Help & Docs"
+msgstr "Ayuda y documentación"
+
+msgid "If off, the Shadow option will be hidden on the frontend text controls."
+msgstr "Si está desactivado, la opción Sombra se ocultará en los controles de texto del frontend."
+
+msgid "If off, the UpperCase option will be hidden on the frontend text controls."
+msgstr "Si está desactivado, la opción Mayúsculas se ocultará en los controles de texto del frontend."
+
+msgid "If on, customers can choose any color on the product page. If off, only the selected colors below are available for text."
+msgstr "Si está activado, los clientes pueden elegir cualquier color en la página del producto. Si está desactivado, solo están disponibles los colores seleccionados abajo."
+
+msgid "In order to user Custom Product Builder Pro, Deactivate Custom Product Builder For WooCommerce"
+msgstr "Para usar Custom Product Builder Pro, desactiva Custom Product Builder For WooCommerce"
+
+msgid "In order to user Custom Product Builder, Make sure you've"
+msgstr "Para usar Custom Product Builder, asegúrate de tener"
+
+msgid "Installed and Activated."
+msgstr "instalado y activado."
+
+msgid "Invalid Post ID"
+msgstr "ID de entrada no válido"
+
+msgid "Invalid date range."
+msgstr "Rango de fechas no válido."
+
+msgid "Invalid image data"
+msgstr "Datos de imagen no válidos"
+
+msgid "Invalid product"
+msgstr "Producto no válido"
+
+msgid "Invalid session"
+msgstr "Sesión no válida"
+
+msgid "Jordan Davies"
+msgstr "Jordan Davies"
+
+msgid "Last 14 days"
+msgstr "Últimos 14 días"
+
+msgid "Last 30 days"
+msgstr "Últimos 30 días"
+
+msgid "Last 7 days"
+msgstr "Últimos 7 días"
+
+msgid "Last 7 days — orders with custom designs"
+msgstr "Últimos 7 días — pedidos con diseños personalizados"
+
+msgid "Last 90 days"
+msgstr "Últimos 90 días"
+
+msgid "Leave blank to keep current key"
+msgstr "Deja en blanco para mantener la clave actual"
+
+msgid "Lifetime revenue from design orders"
+msgstr "Ingresos totales de pedidos de diseño"
+
+msgid "Light mode"
+msgstr "Modo claro"
+
+msgid "Loading dashboard…"
+msgstr "Cargando panel…"
+
+msgid "Loading font library…"
+msgstr "Cargando biblioteca de fuentes…"
+
+msgid "Logo Placement Restriction"
+msgstr "Restricción de colocación de logo"
+
+msgid "Manage views"
+msgstr "Gestionar vistas"
+
+msgid "Merge Image"
+msgstr "Combinar imagen"
+
+msgid "More"
+msgstr "Más"
+
+msgid "Next"
+msgstr "Siguiente"
+
+msgid "Next month"
+msgstr "Mes siguiente"
+
+msgid "Next view"
+msgstr "Vista siguiente"
+
+msgid "Next year"
+msgstr "Año siguiente"
+
+msgid "Next years"
+msgstr "Años siguientes"
+
+msgid "No custom design orders yet."
+msgstr "Aún no hay pedidos de diseño personalizado."
+
+msgid "No design assets configured. Please add canvas images or elements in the builder settings."
+msgstr "No hay recursos de diseño configurados. Añade imágenes de lienzo o elementos en los ajustes del constructor."
+
+msgid "No design files or assets found for this order."
+msgstr "No se encontraron archivos ni recursos de diseño para este pedido."
+
+msgid "No fonts found."
+msgstr "No se encontraron fuentes."
+
+msgid "No recent activity."
+msgstr "Sin actividad reciente."
+
+msgid "No revenue data for this period."
+msgstr "No hay datos de ingresos para este periodo."
+
+msgid "No saved design found."
+msgstr "No se encontró ningún diseño guardado."
+
+msgid "Open AI Tool"
+msgstr "Abrir herramienta IA"
+
+msgid "Open in WooCommerce"
+msgstr "Abrir en WooCommerce"
+
+msgid "OpenAI API Key"
+msgstr "Clave API de OpenAI"
+
+msgid "Order"
+msgstr "Pedido"
+
+msgid "Order completion"
+msgstr "Finalización del pedido"
+
+msgid "Order details"
+msgstr "Detalles del pedido"
+
+msgid "Order items"
+msgstr "Artículos del pedido"
+
+msgid "Order not found."
+msgstr "Pedido no encontrado."
+
+msgid "Orders Activity"
+msgstr "Actividad de pedidos"
+
+msgid "Orders by Status"
+msgstr "Pedidos por estado"
+
+msgid "Orders that include at least one personalized product design."
+msgstr "Pedidos que incluyen al menos un diseño de producto personalizado."
+
+msgid "Orders with Designs"
+msgstr "Pedidos con diseños"
+
+msgid "Other"
+msgstr "Otro"
+
+msgid "Owner, Print District Co."
+msgstr "Propietario, Print District Co."
+
+msgid "Pending"
+msgstr "Pendiente"
+
+msgid "Preview"
+msgstr "Vista previa"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Previous month"
+msgstr "Mes anterior"
+
+msgid "Previous view"
+msgstr "Vista anterior"
+
+msgid "Previous year"
+msgstr "Año anterior"
+
+msgid "Previous years"
+msgstr "Años anteriores"
+
+msgid "Price (0)"
+msgstr "Precio (0)"
+
+msgid "Processing"
+msgstr "Procesando"
+
+msgid "Product Builder"
+msgstr "Constructor de productos"
+
+msgid "Product Builder dashboard assets are missing. Run npm run build in the plugin folder."
+msgstr "Faltan recursos del panel del Constructor de productos. Ejecuta npm run build en la carpeta del plugin."
+
+msgid "Product Builder · Custom Orders"
+msgstr "Constructor de productos · Pedidos personalizados"
+
+msgid "Product Builder · Dashboard"
+msgstr "Constructor de productos · Panel"
+
+msgid "Product Builder · Help & Docs"
+msgstr "Constructor de productos · Ayuda y documentación"
+
+msgid "Product Builder · Settings"
+msgstr "Constructor de productos · Ajustes"
+
+msgid "Product view"
+msgstr "Vista del producto"
+
+msgid "Products with designer enabled"
+msgstr "Productos con diseñador activado"
+
+msgid "Prompt is required."
+msgstr "El prompt es obligatorio."
+
+msgid "Read the guide"
+msgstr "Leer la guía"
+
+msgid "Recent Orders"
+msgstr "Pedidos recientes"
+
+msgid "Recent activity"
+msgstr "Actividad reciente"
+
+msgid "Redo"
+msgstr "Rehacer"
+
+msgid "Refunded"
+msgstr "Reembolsado"
+
+msgid "Remove"
+msgstr "Eliminar"
+
+msgid "Remove color"
+msgstr "Eliminar color"
+
+msgid "Reset"
+msgstr "Restablecer"
+
+msgid "Revenue Overview"
+msgstr "Resumen de ingresos"
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Save changes"
+msgstr "Guardar cambios"
+
+msgid "Saving…"
+msgstr "Guardando…"
+
+msgid "Search Google Fonts"
+msgstr "Buscar fuentes de Google"
+
+msgid "Search Google Fonts…"
+msgstr "Buscar fuentes de Google…"
+
+msgid "Security check failed"
+msgstr "Comprobación de seguridad fallida"
+
+msgid "Security check failed. Please refresh the page and try again."
+msgstr "Comprobación de seguridad fallida. Actualiza la página e inténtalo de nuevo."
+
+msgid "See what's new in each release"
+msgstr "Ver las novedades de cada versión"
+
+msgid "Select Google Font families available on the product page TextBox."
+msgstr "Selecciona familias de Google Fonts disponibles en el TextBox de la página del producto."
+
+msgid "Select a month."
+msgstr "Selecciona un mes."
+
+msgid "Select a start date, then an end date."
+msgstr "Selecciona una fecha de inicio y luego una de fin."
+
+msgid "Select a year."
+msgstr "Selecciona un año."
+
+msgid "Select at least one font family."
+msgstr "Selecciona al menos una familia de fuente."
+
+msgid "Selected Colors for Text"
+msgstr "Colores seleccionados para texto"
+
+msgid "Set AI Variation"
+msgstr "Establecer variación IA"
+
+msgid "Set Variation"
+msgstr "Establecer variación"
+
+msgid "Settings"
+msgstr "Ajustes"
+
+msgid "Settings saved successfully!"
+msgstr "¡Ajustes guardados correctamente!"
+
+msgid "Settings saved successfully."
+msgstr "Ajustes guardados correctamente."
+
+msgid "Shadow"
+msgstr "Sombra"
+
+msgid "Show AI Creative Tool"
+msgstr "Mostrar herramienta creativa IA"
+
+msgid "Show Clipart Button"
+msgstr "Mostrar botón de clipart"
+
+msgid "Show Download Button"
+msgstr "Mostrar botón de descarga"
+
+msgid "Show Draw Tool"
+msgstr "Mostrar herramienta de dibujo"
+
+msgid "Show Preview Button"
+msgstr "Mostrar botón de vista previa"
+
+msgid "Show Reset Design Button"
+msgstr "Mostrar botón de restablecer diseño"
+
+msgid "Show Templates Button"
+msgstr "Mostrar botón de plantillas"
+
+msgid "Show Text Button"
+msgstr "Mostrar botón de texto"
+
+msgid "Simple Builder"
+msgstr "Constructor simple"
+
+msgid "Simple builder, native experience, Fast, clean, and theme-friendly."
+msgstr "Constructor simple, experiencia nativa, rápido, limpio y compatible con el tema."
+
+msgid "Size"
+msgstr "Tamaño"
+
+msgid "Something went wrong. Please try again."
+msgstr "Algo salió mal. Inténtalo de nuevo."
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Step 1: Choose Builder Template"
+msgstr "Paso 1: Elige plantilla del constructor"
+
+msgid "Step-by-step guides for every feature"
+msgstr "Guías paso a paso para cada función"
+
+msgid "Stop Brushing"
+msgstr "Detener pincel"
+
+msgid "Success rate"
+msgstr "Tasa de éxito"
+
+msgid "Suggest improvements for the plugin"
+msgstr "Sugerir mejoras para el plugin"
+
+msgid "Support"
+msgstr "Soporte"
+
+msgid "Switch view"
+msgstr "Cambiar vista"
+
+msgid "Template only — design on canvas"
+msgstr "Solo plantilla — diseña en el lienzo"
+
+msgid "TextBox Settings"
+msgstr "Ajustes de TextBox"
+
+msgid "TextBox fonts and AI creative tool configuration"
+msgstr "Fuentes de TextBox y configuración de herramienta creativa IA"
+
+msgid "Toggle which features should be enabled to customers on the product page."
+msgstr "Activa o desactiva qué funciones estarán disponibles para los clientes en la página del producto."
+
+msgid "Top Text"
+msgstr "Texto superior"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Total Revenue"
+msgstr "Ingresos totales"
+
+msgid "Undo"
+msgstr "Deshacer"
+
+msgid "Upload Canvas"
+msgstr "Subir lienzo"
+
+msgid "Upload Clipart Image"
+msgstr "Subir diseño (sobre la prenda)"
+
+msgid "Upload Element"
+msgstr "Subir elemento"
+
+msgid "Upload Variation Image"
+msgstr "Subir imagen de variación"
+
+msgid "Uploaded asset"
+msgstr "Recurso subido"
+
+msgid "Uploads"
+msgstr "Subidas"
+
+msgid "Upper Case"
+msgstr "Mayúsculas"
+
+msgid "UpperCase"
+msgstr "Mayúsculas"
+
+msgid "Variations"
+msgstr "Variaciones"
+
+msgid "View"
+msgstr "Ver"
+
+msgid "View Documentation"
+msgstr "Ver documentación"
+
+msgid "View all"
+msgstr "Ver todo"
+
+msgid "View design & assets"
+msgstr "Ver diseño y recursos"
+
+msgid "View orders"
+msgstr "Ver pedidos"
+
+msgid "W %"
+msgstr "An %"
+
+msgid "Watch a quick walkthrough of how to enable the builder, upload canvases, and publish your first customizable product."
+msgstr "Mira un recorrido rápido sobre cómo activar el constructor, subir lienzos y publicar tu primer producto personalizable."
+
+msgid "Watch tutorial"
+msgstr "Ver tutorial"
+
+msgid "WooCommerce"
+msgstr "WooCommerce"
+
+msgid "WooCommerce is not available."
+msgstr "WooCommerce no está disponible."
+
+msgid "X %"
+msgstr "X %"
+
+msgid "Y %"
+msgstr "Y %"
+
+msgid "You do not have permission to access this page."
+msgstr "No tienes permiso para acceder a esta página."
+
+msgid "You do not have permission to edit this product."
+msgstr "No tienes permiso para editar este producto."
+
+msgid "Your Custom Design:"
+msgstr "Tu diseño personalizado:"
+
+msgid "Your OpenAI API key for DALL-E image generation."
+msgstr "Tu clave API de OpenAI para la generación de imágenes DALL-E."
+
+msgid "Zip support is not available on this server."
+msgstr "El soporte ZIP no está disponible en este servidor."
+
+msgid "Zoom in"
+msgstr "Acercar"
+
+msgid "Zoom out"
+msgstr "Alejar"
+
+msgid "e.g., A beautiful cat in space..."
+msgstr "p. ej., Un gato hermoso en el espacio..."
+
+msgid "peak day"
+msgstr "día pico"
+
+msgid "placed design order"
+msgstr "realizó pedido de diseño"
+

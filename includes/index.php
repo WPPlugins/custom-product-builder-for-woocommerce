@@ -1,6 +1,2 @@
 <?php
-/**
- * Silence is golden.
- *
- * @package CustomProductBuilderWC
- */
+// Silence is golden.
